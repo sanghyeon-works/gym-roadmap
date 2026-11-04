@@ -43,7 +43,8 @@ export interface SessionExercise {
 }
 
 export interface Session {
-  date: string; // YYYY-MM-DD
+  id: string; // `${date}-${muscle}`
+  date: string; // YYYY-MM-DD (로컬 시간 기준)
   muscle: string;
   exercises: SessionExercise[];
   savedAt?: string;

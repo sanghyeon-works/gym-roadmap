@@ -790,13 +790,13 @@
     "equipment": "powertec-levergym-calf-raise-and-squat-machine",
     "category": "플레이트 머신",
     "machineType": "PLATE_LOADED",
-    "type": "고립",
+    "type": "복합",
     "assist": false,
     "setScheme": "pyramid",
     "sets": 3,
     "repRange": [
-      10,
-      15
+      6,
+      10
     ]
   },
   {

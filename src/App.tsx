@@ -18,17 +18,26 @@ export default function App() {
   const [lastWeights, setLastWeights] = useState<Record<string, number>>({});
   const [lastDate, setLastDate] = useState<string | null>(null);
   const [status, setStatus] = useState<string>('');
+  const [statusError, setStatusError] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    loadCatalog().then(setCatalog).catch(() => setStatus('카탈로그를 불러오지 못했어요.'));
-    lastTopWeights().then(setLastWeights).catch(() => {});
+    // 카탈로그 로드는 필수. 과거 기록 읽기는 실패해도 빈 기록으로 진행(저장소 오류가 생성을 막지 않도록).
+    const weightsSettled = lastTopWeights().then(setLastWeights).catch(() => setLastWeights({}));
     allSessions().then((s) => setLastDate(s[0]?.date ?? null)).catch(() => {});
+    Promise.all([loadCatalog().then(setCatalog), weightsSettled])
+      .then(() => setReady(true))
+      .catch(() => {
+        setStatus('카탈로그를 불러오지 못했어요.');
+        setStatusError(true);
+      });
   }, []);
 
   function generate() {
     if (!catalog) return;
     setSession(generateSession(muscle, catalog, lastWeights));
     setStatus('');
+    setStatusError(false);
   }
 
   function patchSet(ei: number, si: number, patch: Partial<WorkoutSet>) {
@@ -65,10 +74,23 @@ export default function App() {
 
   async function save() {
     if (!session) return;
-    await saveSession(session);
+    // 1) 저장 쓰기 — 실패 시에만 '저장 실패'로 처리하고 현재 세션은 유지
+    try {
+      await saveSession(session);
+    } catch {
+      setStatus('저장에 실패했어요. 다시 시도해 주세요.');
+      setStatusError(true);
+      return;
+    }
     setStatus('저장됨 ✓ (로컬 IndexedDB)');
-    setLastWeights(await lastTopWeights());
-    setLastDate((await allSessions())[0]?.date ?? null);
+    setStatusError(false);
+    // 2) 후속 조회는 파생 상태 갱신일 뿐 — 실패해도 저장 성공을 뒤집지 않음
+    try {
+      setLastWeights(await lastTopWeights());
+      setLastDate((await allSessions())[0]?.date ?? null);
+    } catch {
+      /* 갱신 실패는 조용히 무시 */
+    }
   }
 
   const available = catalog ? catalog.exercises.filter((e) => e.muscle === muscle).length : 0;
@@ -97,14 +119,14 @@ export default function App() {
           ))}
         </div>
         <div className="row">
-          <span className="muted">{catalog ? `${available}개 기구 사용 가능` : '불러오는 중…'}</span>
-          <button className="primary" onClick={generate} disabled={!catalog}>
+          <span className="muted">{ready ? `${available}개 기구 사용 가능` : '불러오는 중…'}</span>
+          <button className="primary" onClick={generate} disabled={!ready}>
             세션 생성
           </button>
         </div>
       </section>
 
-      {status && <p className="status">{status}</p>}
+      {status && <p className={statusError ? 'status error' : 'status'}>{status}</p>}
 
       {session && (
         <section className="session">

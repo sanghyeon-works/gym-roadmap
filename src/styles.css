@@ -97,6 +97,7 @@ button.ghost {
 }
 
 .status { color: var(--accent); font-size: 14px; margin: -4px 2px 12px; }
+.status.error { color: #f87171; }
 
 .ex-head { display: flex; justify-content: space-between; margin-bottom: 10px; }
 .ex-name { font-size: 16px; font-weight: 600; }

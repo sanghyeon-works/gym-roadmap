@@ -16,3 +16,11 @@ export function todayMuscle(d: Date = new Date()): string {
   const m = SPLIT[d.getDay()];
   return m === '휴식' ? '등' : m;
 }
+
+// 로컬(KST) 기준 YYYY-MM-DD. UTC toISOString()을 쓰면 자정~오전 날짜가 어긋남.
+export function localDate(d: Date = new Date()): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}

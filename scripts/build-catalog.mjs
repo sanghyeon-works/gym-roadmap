@@ -1,8 +1,8 @@
 // 짐박스 장승배기점(gym 90) 머신 데이터를 받아 앱 카탈로그로 변환한다.
 //   입력:  https://prod.supp.fitness/public/gym/90/machines  (공개 API)
 //   출력:  data/source/gymboxx_gym90_machines.json  (원본 보존)
-//          data/equipment.json   (이 지점의 보유 장비)
-//          data/exercises.json   (근육군·세트스킴이 매핑된 운동 카탈로그)
+//          public/data/equipment.json   (이 지점의 보유 장비, 앱이 fetch)
+//          public/data/exercises.json   (근육군·세트스킴이 매핑된 운동 카탈로그)
 // 실행:  node scripts/build-catalog.mjs
 import { writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -26,7 +26,10 @@ const slug = (...parts) =>
 // 복합/고립 판별: 팔·코어는 고립, 고립 키워드 우선, 그다음 복합 키워드.
 const ISOLATION_KW = /curl|extension|\bfly\b|raise|abduction|adduction|crunch|push-?down|pec|calf|shrug|kickback/i;
 const COMPOUND_KW = /press|\brow\b|pulldown|pull-?down|pullover|squat|dead|\bdip\b|leg[- ]?press|chin|jungle|lunge|thrust/i;
+// 애매한 복합기능 기구는 명시적으로 분류(키워드 규칙보다 우선)
+const TYPE_OVERRIDES = { 'Calf Raise and Squat Machine': '복합' };
 const classifyType = (m) => {
+  if (TYPE_OVERRIDES[m.name]) return TYPE_OVERRIDES[m.name];
   if (m.bodyPart === 'ARM' || m.bodyPart === 'CORE') return '고립'; // 팔·코어는 단관절 고립
   if (ISOLATION_KW.test(m.name)) return '고립';
   if (COMPOUND_KW.test(m.name)) return '복합';
