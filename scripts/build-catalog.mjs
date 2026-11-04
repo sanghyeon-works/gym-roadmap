@@ -1,0 +1,90 @@
+// 짐박스 장승배기점(gym 90) 머신 데이터를 받아 앱 카탈로그로 변환한다.
+//   입력:  https://prod.supp.fitness/public/gym/90/machines  (공개 API)
+//   출력:  data/source/gymboxx_gym90_machines.json  (원본 보존)
+//          data/equipment.json   (이 지점의 보유 장비)
+//          data/exercises.json   (근육군·세트스킴이 매핑된 운동 카탈로그)
+// 실행:  node scripts/build-catalog.mjs
+import { writeFile, mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const GYM_ID = 90;
+const API = `https://prod.supp.fitness/public/gym/${GYM_ID}/machines`;
+
+// bodyPart(영문) -> 근육군(한글)
+const MUSCLE = { CHEST: '가슴', BACK: '등', LEG: '하체', SHOULDER: '어깨', ARM: '팔', CORE: '코어', CARDIO: '유산소' };
+const STRENGTH_PARTS = ['CHEST', 'BACK', 'LEG', 'SHOULDER', 'ARM', 'CORE'];
+
+// type -> 카테고리(한글)
+const CATEGORY = { PIN: '핀 머신', PLATE_LOADED: '플레이트 머신', CABLES: '케이블 머신', FREE_WEIGHT: '프리웨이트', CARDIO: '유산소' };
+
+const slug = (...parts) =>
+  parts.filter(Boolean).join(' ').toLowerCase()
+    .replace(/[^a-z0-9가-힣]+/g, '-').replace(/^-+|-+$/g, '');
+
+// 복합/고립 간단 판별(이름 기반 휴리스틱)
+const isCompound = (name) =>
+  /press|\brow\b|pulldown|pull-?down|\bpull\b|pullover|squat|dead|\bdip\b|leg[- ]?press|chin|jungle|lunge|thrust/i.test(name);
+const isAssist = (name) => /assist/i.test(name);
+
+// 세트 스킴: 머신(핀/플레이트/케이블) = 오름 피라미드, 프리웨이트 = 스트레이트
+const setSchemeFor = (m) => (m.type === 'FREE_WEIGHT' ? 'straight' : 'pyramid');
+
+const res = await fetch(API, { headers: { accept: 'application/json' } });
+if (!res.ok) throw new Error(`fetch failed: ${res.status}`);
+const raw = await res.json();
+const list = raw.gymMachineList ?? [];
+
+await mkdir(path.join(ROOT, 'data', 'source'), { recursive: true });
+await writeFile(
+  path.join(ROOT, 'data', 'source', `gymboxx_gym${GYM_ID}_machines.json`),
+  JSON.stringify(raw, null, 2), 'utf8'
+);
+
+// 장비: 모든 머신/스테이션
+const equipment = list.map((m) => ({
+  id: slug(m.machineBrand?.name, m.line, m.name),
+  name: m.name,
+  brand: m.machineBrand?.name ?? null,
+  line: m.line || null,
+  category: CATEGORY[m.type] ?? m.type,
+  type: m.type,
+  typeDetail: m.typeDetail,
+  bodyPart: m.bodyPart ? (MUSCLE[m.bodyPart] ?? m.bodyPart) : null,
+  amount: m.amount ?? 1,
+  image: m.imageUrl || null,
+}));
+
+// 운동: 근육군이 있는 항목만(실제 웨이트 운동)
+const exercises = list
+  .filter((m) => STRENGTH_PARTS.includes(m.bodyPart))
+  .map((m) => {
+    const compound = isCompound(m.name);
+    return {
+      id: slug(m.machineBrand?.name, m.line, m.name),
+      name: m.name,
+      muscle: MUSCLE[m.bodyPart],
+      equipment: slug(m.machineBrand?.name, m.line, m.name),
+      category: CATEGORY[m.type] ?? m.type,
+      machineType: m.typeDetail,
+      type: compound ? '복합' : '고립',
+      assist: isAssist(m.name),
+      setScheme: setSchemeFor(m),
+      sets: 3,
+      repRange: compound ? [6, 10] : [10, 15],
+    };
+  });
+
+await writeFile(path.join(ROOT, 'data', 'equipment.json'), JSON.stringify(equipment, null, 2), 'utf8');
+await writeFile(path.join(ROOT, 'data', 'exercises.json'), JSON.stringify(exercises, null, 2), 'utf8');
+
+const byMuscle = {};
+for (const e of exercises) byMuscle[e.muscle] = (byMuscle[e.muscle] ?? 0) + 1;
+const byType = {};
+for (const q of equipment) byType[q.typeDetail] = (byType[q.typeDetail] ?? 0) + 1;
+
+console.log(`gym: ${raw.name} (id ${raw.id})`);
+console.log(`machines: ${list.length} | exercises: ${exercises.length}`);
+console.log('exercises by muscle:', byMuscle);
+console.log('equipment by typeDetail:', byType);

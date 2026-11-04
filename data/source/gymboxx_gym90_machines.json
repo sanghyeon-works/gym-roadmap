@@ -1,0 +1,890 @@
+{
+  "id": 90,
+  "name": "장승배기점",
+  "gymMachineList": [
+    {
+      "name": "Abdominal Crunch",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "MTS",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Pin_MTS_Abdominal-Crunch.png",
+      "bodyPart": "CORE",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Hammer Strength",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/hammerstrength.png"
+      }
+    },
+    {
+      "name": "Iso-Lateral Biceps Curl",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "MTS",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Pin_MTS_Iso-Lateral-Biceps-Curl.png",
+      "bodyPart": "ARM",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Hammer Strength",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/hammerstrength.png"
+      }
+    },
+    {
+      "name": "Iso-Lateral Decline Press",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "MTS",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Pin_MTS_Iso-Lateral-Decline-Press.png",
+      "bodyPart": "CHEST",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Hammer Strength",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/hammerstrength.png"
+      }
+    },
+    {
+      "name": "Iso-Lateral Front Pulldown",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "MTS",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Pin_MTS_Iso-Lateral-Front-Pulldown.png",
+      "bodyPart": "BACK",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Hammer Strength",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/hammerstrength.png"
+      }
+    },
+    {
+      "name": "Iso-Lateral High Row",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "MTS",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Pin_MTS_Iso-Lateral-High-Row.png",
+      "bodyPart": "BACK",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Hammer Strength",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/hammerstrength.png"
+      }
+    },
+    {
+      "name": "Iso-Lateral Shoulder Press",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "MTS",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Pin_MTS_Iso-Lateral-Shoulder-Press.png",
+      "bodyPart": "SHOULDER",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Hammer Strength",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/hammerstrength.png"
+      }
+    },
+    {
+      "name": "Abdominal",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Optima Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Optima-Series_Abdominal.png",
+      "bodyPart": "CORE",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Chest Press",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Optima Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Optima-Series_Chest-Press.png",
+      "bodyPart": "CHEST",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Lat Pulldown",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Optima Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Optima-Series_Lat-Pulldown.png",
+      "bodyPart": "BACK",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Leg Curl",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Optima Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Optima-Series_Leg-Curl.png",
+      "bodyPart": "LEG",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Leg Extension",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Optima Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Optima-Series_Leg-Extension.png",
+      "bodyPart": "LEG",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Leg Press",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Optima Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Optima-Series_Leg-Press.png",
+      "bodyPart": "LEG",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Seated Row",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Optima Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Optima-Series_Seated-Row.png",
+      "bodyPart": "BACK",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Shoulder Press",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Optima Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Optima-Series_Shoulder-Press.png",
+      "bodyPart": "SHOULDER",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Tricep Extension",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Optima Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Optima-Series_Tricep-Extension.png",
+      "bodyPart": "ARM",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Assist Dip Chin",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Pro2 Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Pro2-Series_Assist-Dip-Chin.png",
+      "bodyPart": "CHEST",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Lat Pulldown",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Pro2 Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Pro2-Series_Lat-Pulldown.png",
+      "bodyPart": "BACK",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Pulldown",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Insignia Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Pulldown.png",
+      "bodyPart": "BACK",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Triceps Press",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Insignia Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Triceps-Press.png",
+      "bodyPart": "ARM",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Chest Press",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Insignia Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Chest-Press.png",
+      "bodyPart": "CHEST",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Hip Adduction",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Insignia Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Hip-Adduction.png",
+      "bodyPart": "LEG",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Abdominal",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Insignia Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Abdominal.png",
+      "bodyPart": "CORE",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Biceps Curl-Dependent",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Insignia Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Biceps-Curl.png",
+      "bodyPart": "ARM",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Hip Abduction",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Insignia Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Hip-Abduction.png",
+      "bodyPart": "LEG",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Row",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Insignia Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Row.png",
+      "bodyPart": "BACK",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Seated Leg Press",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Insignia Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Seated-Leg-Press.png",
+      "bodyPart": "LEG",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Seated Leg Curl",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Insignia Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Seated-Leg-Curl.png",
+      "bodyPart": "LEG",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Shoulder Press",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Insignia Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Shoulder-Press.png",
+      "bodyPart": "SHOULDER",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Leg Extension",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Insignia Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Leg-Extension.png",
+      "bodyPart": "LEG",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Pectoral Fly/Rear Deltoid",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Insignia",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia_Pectoral-Fly_Rear-Deltoid.png",
+      "bodyPart": "CHEST",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Squat",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": null,
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Preemotion_Pin_Squat.png",
+      "bodyPart": "LEG",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Free Motion",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/freemotion.png"
+      }
+    },
+    {
+      "name": "Dual Pulley System",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "HD",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Hoist_Pin_HD_Dual-Pulley-System.png",
+      "bodyPart": null,
+      "amount": 1,
+      "machineBrand": {
+        "name": "Hoist",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/New_Hoist_Fitness_Logo_Classic_PNG.png.png"
+      }
+    },
+    {
+      "name": "Multi-Jungle(5-Stack)",
+      "type": "CABLES",
+      "typeDetail": "CABLE_STATION",
+      "line": "Signature Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Cables_Signature-Series_Multi-Jungle(5-Stack).png",
+      "bodyPart": null,
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Chest Press",
+      "type": "PLATE_LOADED",
+      "typeDetail": "PLATE_LOADED",
+      "line": "Pure",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/TechnoGym_Plate-Loaded_Pure_Chest-Press.png",
+      "bodyPart": "CHEST",
+      "amount": 1,
+      "machineBrand": {
+        "name": "TechnoGym",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/technogym.png"
+      }
+    },
+    {
+      "name": "Incline Chest Press",
+      "type": "PLATE_LOADED",
+      "typeDetail": "PLATE_LOADED",
+      "line": "Pure",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/TechnoGym_Plate-Loaded_Pure_Incline-Chest-Press.png",
+      "bodyPart": "CHEST",
+      "amount": 1,
+      "machineBrand": {
+        "name": "TechnoGym",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/technogym.png"
+      }
+    },
+    {
+      "name": "Low Row",
+      "type": "PLATE_LOADED",
+      "typeDetail": "PLATE_LOADED",
+      "line": "Pure",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/TechnoGym_Plate-Loaded_Pure_Low-Row.png",
+      "bodyPart": "BACK",
+      "amount": 1,
+      "machineBrand": {
+        "name": "TechnoGym",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/technogym.png"
+      }
+    },
+    {
+      "name": "Pulldown",
+      "type": "PLATE_LOADED",
+      "typeDetail": "PLATE_LOADED",
+      "line": "Pure",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/TechnoGym_Plate-Loaded_Pure_Pulldown.png",
+      "bodyPart": "BACK",
+      "amount": 1,
+      "machineBrand": {
+        "name": "TechnoGym",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/technogym.png"
+      }
+    },
+    {
+      "name": "Row",
+      "type": "PLATE_LOADED",
+      "typeDetail": "PLATE_LOADED",
+      "line": "Pure",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/TechnoGym_Plate-Loaded_Pure_Row.png",
+      "bodyPart": "BACK",
+      "amount": 1,
+      "machineBrand": {
+        "name": "TechnoGym",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/technogym.png"
+      }
+    },
+    {
+      "name": "Shoulder Press",
+      "type": "PLATE_LOADED",
+      "typeDetail": "PLATE_LOADED",
+      "line": "Pure",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/TechnoGym_Plate-Loaded_Pure_Shoulder-Press.png",
+      "bodyPart": "SHOULDER",
+      "amount": 1,
+      "machineBrand": {
+        "name": "TechnoGym",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/technogym.png"
+      }
+    },
+    {
+      "name": "Wide Chest Press",
+      "type": "PLATE_LOADED",
+      "typeDetail": "PLATE_LOADED",
+      "line": "Pure",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/TechnoGym_Plate-Loaded_Pure_Wide-Chest-Press.png",
+      "bodyPart": "CHEST",
+      "amount": 1,
+      "machineBrand": {
+        "name": "TechnoGym",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/technogym.png"
+      }
+    },
+    {
+      "name": "Iso-Lateral Bench Press",
+      "type": "PLATE_LOADED",
+      "typeDetail": "PLATE_LOADED",
+      "line": null,
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Plate-Loaded_Iso-Lateral-Bench-Press.png",
+      "bodyPart": "CHEST",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Hammer Strength",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/hammerstrength.png"
+      }
+    },
+    {
+      "name": "Iso-Lateral Incline Press",
+      "type": "PLATE_LOADED",
+      "typeDetail": "PLATE_LOADED",
+      "line": null,
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Plate-Loaded_Iso-Lateral-Incline-Press.png",
+      "bodyPart": "CHEST",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Hammer Strength",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/hammerstrength.png"
+      }
+    },
+    {
+      "name": "Iso-Lateral Shoulder Press",
+      "type": "PLATE_LOADED",
+      "typeDetail": "PLATE_LOADED",
+      "line": null,
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Plate-Loaded_Iso-Lateral-Shoulder-Press.png",
+      "bodyPart": "SHOULDER",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Hammer Strength",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/hammerstrength.png"
+      }
+    },
+    {
+      "name": "Seated Dip",
+      "type": "PLATE_LOADED",
+      "typeDetail": "PLATE_LOADED",
+      "line": null,
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Plate-Loaded_Seated-Dip.png",
+      "bodyPart": "CHEST",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Hammer Strength",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/hammerstrength.png"
+      }
+    },
+    {
+      "name": "Smith Machine",
+      "type": "PLATE_LOADED",
+      "typeDetail": "SMITH",
+      "line": null,
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Racks_Smith-Machine.png",
+      "bodyPart": null,
+      "amount": 2,
+      "machineBrand": {
+        "name": "Hammer Strength",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/hammerstrength.png"
+      }
+    },
+    {
+      "name": "Lat Pulldown",
+      "type": "PLATE_LOADED",
+      "typeDetail": "PLATE_LOADED",
+      "line": "Leverage",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/USP_Plate-Loaded_Leverage_Lat-Pulldown.png",
+      "bodyPart": "BACK",
+      "amount": 1,
+      "machineBrand": {
+        "name": "USP",
+        "imageUrl": null
+      }
+    },
+    {
+      "name": "Chest Press",
+      "type": "PLATE_LOADED",
+      "typeDetail": "PLATE_LOADED",
+      "line": "Leverage",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/USP_Plate-Loaded_Leverage_Chest+Press.png",
+      "bodyPart": "CHEST",
+      "amount": 1,
+      "machineBrand": {
+        "name": "USP",
+        "imageUrl": null
+      }
+    },
+    {
+      "name": "Low Row",
+      "type": "PLATE_LOADED",
+      "typeDetail": "PLATE_LOADED",
+      "line": "Leverage",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/USP_Plate-Loaded_Leverage_Low-Row.png",
+      "bodyPart": "BACK",
+      "amount": 1,
+      "machineBrand": {
+        "name": "USP",
+        "imageUrl": null
+      }
+    },
+    {
+      "name": "T-Bar-Row",
+      "type": "PLATE_LOADED",
+      "typeDetail": "PLATE_LOADED",
+      "line": "Leverage",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/USP_PLATE_LOADED_Leverage_T-Bar-Row-5jCxt",
+      "bodyPart": "BACK",
+      "amount": 1,
+      "machineBrand": {
+        "name": "USP",
+        "imageUrl": null
+      }
+    },
+    {
+      "name": "Platinum V4(Hip thrust)",
+      "type": "PLATE_LOADED",
+      "typeDetail": "PLATE_LOADED",
+      "line": null,
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/BootyBuilder_Plate-Loaded_Platinum-V4(Hip-thrust).png",
+      "bodyPart": "LEG",
+      "amount": 1,
+      "machineBrand": {
+        "name": "BootyBuilder",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/booty.png"
+      }
+    },
+    {
+      "name": "Seated Abduction",
+      "type": "PLATE_LOADED",
+      "typeDetail": "PLATE_LOADED",
+      "line": null,
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Gymboxx_Plate-Loaded_Seated-Abduction.png",
+      "bodyPart": "LEG",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Gymboxx",
+        "imageUrl": null
+      }
+    },
+    {
+      "name": "Linear-Leg-Press",
+      "type": "PLATE_LOADED",
+      "typeDetail": "PLATE_LOADED",
+      "line": "Signature",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_PLATE_LOADED_Signature_Linear-Leg-Press-DIW-c",
+      "bodyPart": "LEG",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    },
+    {
+      "name": "Calf Raise and Squat Machine",
+      "type": "PLATE_LOADED",
+      "typeDetail": "PLATE_LOADED",
+      "line": "Levergym",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Powertec_Plate-Loaded_Levergym_Calf-Raise-and-Squat-Machine.png",
+      "bodyPart": "LEG",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Powertec",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/Powertec.png"
+      }
+    },
+    {
+      "name": "NR20X",
+      "type": "CARDIO",
+      "typeDetail": "TREADMILL",
+      "line": null,
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/DRAX_Cardio_NR20X.png",
+      "bodyPart": "CARDIO",
+      "amount": 12,
+      "machineBrand": {
+        "name": "DRAX",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/Drax.png"
+      }
+    },
+    {
+      "name": "Climbmill C3x",
+      "type": "CARDIO",
+      "typeDetail": "STEPMILL",
+      "line": null,
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Matrix_Cardio_Climbmill-C3x.png",
+      "bodyPart": "CARDIO",
+      "amount": 5,
+      "machineBrand": {
+        "name": "Matrix",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/matrix.png"
+      }
+    },
+    {
+      "name": "FB150",
+      "type": "CARDIO",
+      "typeDetail": "CYCLE",
+      "line": null,
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Gaonfitness_Cardio_FB150.png",
+      "bodyPart": "CARDIO",
+      "amount": 2,
+      "machineBrand": {
+        "name": "Gaonfitness",
+        "imageUrl": null
+      }
+    },
+    {
+      "name": "FR150",
+      "type": "CARDIO",
+      "typeDetail": "CYCLE",
+      "line": "",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Gaonfitness_CARDIO_FR150-DQIMQ",
+      "bodyPart": "CARDIO",
+      "amount": 2,
+      "machineBrand": {
+        "name": "Gaonfitness",
+        "imageUrl": null
+      }
+    },
+    {
+      "name": "Half Rack with Weightlifting Platform",
+      "type": "FREE_WEIGHT",
+      "typeDetail": "PLATFORM_RACK",
+      "line": null,
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/USP_RACKS_Half-Rack-with-Weightlifting-Platform.png",
+      "bodyPart": null,
+      "amount": 5,
+      "machineBrand": {
+        "name": "USP",
+        "imageUrl": null
+      }
+    },
+    {
+      "name": "Dumbbell Set 2kg - 20kg",
+      "type": "FREE_WEIGHT",
+      "typeDetail": "DUMBBELL",
+      "line": null,
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/USP_FREE-WEIGHT_Dumbbell-2kg-20kg.png",
+      "bodyPart": null,
+      "amount": 1,
+      "machineBrand": {
+        "name": "USP",
+        "imageUrl": null
+      }
+    },
+    {
+      "name": "Dumbbell Set 22kg - 40kg",
+      "type": "FREE_WEIGHT",
+      "typeDetail": "DUMBBELL",
+      "line": null,
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/USP_FREE-WEIGHT_Dumbbell-22kg-40kg.png",
+      "bodyPart": null,
+      "amount": 1,
+      "machineBrand": {
+        "name": "USP",
+        "imageUrl": null
+      }
+    },
+    {
+      "name": "Dumbbell Set 42kg - 60kg",
+      "type": "FREE_WEIGHT",
+      "typeDetail": "DUMBBELL",
+      "line": null,
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/USP_FREE-WEIGHT_Dumbbell-42kg-60kg.png",
+      "bodyPart": null,
+      "amount": 1,
+      "machineBrand": {
+        "name": "USP",
+        "imageUrl": null
+      }
+    },
+    {
+      "name": "Fixed Barbell Set 10kg - 30kg",
+      "type": "FREE_WEIGHT",
+      "typeDetail": "FIXED_BARBELL",
+      "line": null,
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/USP_FREE-WEIGHT_Fixed-Barbell-10kg-30kg.png",
+      "bodyPart": null,
+      "amount": 1,
+      "machineBrand": {
+        "name": "USP",
+        "imageUrl": null
+      }
+    },
+    {
+      "name": "Fixed Ez Curl Barbell Set 10kg - 30kg",
+      "type": "FREE_WEIGHT",
+      "typeDetail": "FIXED_BARBELL",
+      "line": null,
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/USP_FREE-WEIGHT_Fixed-Ez-Curl-Barbell-10kg-30kg.png",
+      "bodyPart": null,
+      "amount": 1,
+      "machineBrand": {
+        "name": "USP",
+        "imageUrl": null
+      }
+    },
+    {
+      "name": "Olympic Flat Bench",
+      "type": "FREE_WEIGHT",
+      "typeDetail": "OLYMPIC_BENCH",
+      "line": null,
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Benches_Olympic-Flat-Bench.png",
+      "bodyPart": "CHEST",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Hammer Strength",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/hammerstrength.png"
+      }
+    },
+    {
+      "name": "Olympic Incline Bench",
+      "type": "FREE_WEIGHT",
+      "typeDetail": "OLYMPIC_BENCH",
+      "line": null,
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Benches_Olympic-Incline-Bench.png",
+      "bodyPart": "CHEST",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Hammer Strength",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/hammerstrength.png"
+      }
+    },
+    {
+      "name": "Free Motion Epic Fly F806",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "",
+      "imageUrl": "https://gymboxx-prod.s3.ap-northeast-2.amazonaws.com/machine/Free-Motion_PIN_Free-Motion-Epic-Fly-F806-JEqma",
+      "bodyPart": "CHEST",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Free Motion",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/freemotion.png"
+      }
+    },
+    {
+      "name": "Pullover",
+      "type": "PLATE_LOADED",
+      "typeDetail": "PLATE_LOADED",
+      "line": "Pure",
+      "imageUrl": "https://gymboxx-prod.s3.ap-northeast-2.amazonaws.com/machine/TechnoGym_PLATE_LOADED_Pure_Pullover-XcS-C",
+      "bodyPart": "BACK",
+      "amount": 1,
+      "machineBrand": {
+        "name": "TechnoGym",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/technogym.png"
+      }
+    },
+    {
+      "name": "Bicep Curl OSBC",
+      "type": "PIN",
+      "typeDetail": "PIN",
+      "line": "Optima Series",
+      "imageUrl": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Optima_Bicep-Curl-OSBC.png",
+      "bodyPart": "ARM",
+      "amount": 1,
+      "machineBrand": {
+        "name": "Life Fitness",
+        "imageUrl": "https://gymboxx-dev.s3.ap-northeast-2.amazonaws.com/machine/brand/lifefitness.png"
+      }
+    }
+  ]
+}

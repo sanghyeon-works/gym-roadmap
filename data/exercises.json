@@ -1,0 +1,882 @@
+[
+  {
+    "id": "hammer-strength-mts-abdominal-crunch",
+    "name": "Abdominal Crunch",
+    "muscle": "코어",
+    "equipment": "hammer-strength-mts-abdominal-crunch",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "고립",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      10,
+      15
+    ]
+  },
+  {
+    "id": "hammer-strength-mts-iso-lateral-biceps-curl",
+    "name": "Iso-Lateral Biceps Curl",
+    "muscle": "팔",
+    "equipment": "hammer-strength-mts-iso-lateral-biceps-curl",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "고립",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      10,
+      15
+    ]
+  },
+  {
+    "id": "hammer-strength-mts-iso-lateral-decline-press",
+    "name": "Iso-Lateral Decline Press",
+    "muscle": "가슴",
+    "equipment": "hammer-strength-mts-iso-lateral-decline-press",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "hammer-strength-mts-iso-lateral-front-pulldown",
+    "name": "Iso-Lateral Front Pulldown",
+    "muscle": "등",
+    "equipment": "hammer-strength-mts-iso-lateral-front-pulldown",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "hammer-strength-mts-iso-lateral-high-row",
+    "name": "Iso-Lateral High Row",
+    "muscle": "등",
+    "equipment": "hammer-strength-mts-iso-lateral-high-row",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "hammer-strength-mts-iso-lateral-shoulder-press",
+    "name": "Iso-Lateral Shoulder Press",
+    "muscle": "어깨",
+    "equipment": "hammer-strength-mts-iso-lateral-shoulder-press",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "life-fitness-optima-series-abdominal",
+    "name": "Abdominal",
+    "muscle": "코어",
+    "equipment": "life-fitness-optima-series-abdominal",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "고립",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      10,
+      15
+    ]
+  },
+  {
+    "id": "life-fitness-optima-series-chest-press",
+    "name": "Chest Press",
+    "muscle": "가슴",
+    "equipment": "life-fitness-optima-series-chest-press",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "life-fitness-optima-series-lat-pulldown",
+    "name": "Lat Pulldown",
+    "muscle": "등",
+    "equipment": "life-fitness-optima-series-lat-pulldown",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "life-fitness-optima-series-leg-curl",
+    "name": "Leg Curl",
+    "muscle": "하체",
+    "equipment": "life-fitness-optima-series-leg-curl",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "고립",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      10,
+      15
+    ]
+  },
+  {
+    "id": "life-fitness-optima-series-leg-extension",
+    "name": "Leg Extension",
+    "muscle": "하체",
+    "equipment": "life-fitness-optima-series-leg-extension",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "고립",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      10,
+      15
+    ]
+  },
+  {
+    "id": "life-fitness-optima-series-leg-press",
+    "name": "Leg Press",
+    "muscle": "하체",
+    "equipment": "life-fitness-optima-series-leg-press",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "life-fitness-optima-series-seated-row",
+    "name": "Seated Row",
+    "muscle": "등",
+    "equipment": "life-fitness-optima-series-seated-row",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "life-fitness-optima-series-shoulder-press",
+    "name": "Shoulder Press",
+    "muscle": "어깨",
+    "equipment": "life-fitness-optima-series-shoulder-press",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "life-fitness-optima-series-tricep-extension",
+    "name": "Tricep Extension",
+    "muscle": "팔",
+    "equipment": "life-fitness-optima-series-tricep-extension",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "고립",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      10,
+      15
+    ]
+  },
+  {
+    "id": "life-fitness-pro2-series-assist-dip-chin",
+    "name": "Assist Dip Chin",
+    "muscle": "가슴",
+    "equipment": "life-fitness-pro2-series-assist-dip-chin",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "복합",
+    "assist": true,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "life-fitness-pro2-series-lat-pulldown",
+    "name": "Lat Pulldown",
+    "muscle": "등",
+    "equipment": "life-fitness-pro2-series-lat-pulldown",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "life-fitness-insignia-series-pulldown",
+    "name": "Pulldown",
+    "muscle": "등",
+    "equipment": "life-fitness-insignia-series-pulldown",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "life-fitness-insignia-series-triceps-press",
+    "name": "Triceps Press",
+    "muscle": "팔",
+    "equipment": "life-fitness-insignia-series-triceps-press",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "life-fitness-insignia-series-chest-press",
+    "name": "Chest Press",
+    "muscle": "가슴",
+    "equipment": "life-fitness-insignia-series-chest-press",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "life-fitness-insignia-series-hip-adduction",
+    "name": "Hip Adduction",
+    "muscle": "하체",
+    "equipment": "life-fitness-insignia-series-hip-adduction",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "고립",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      10,
+      15
+    ]
+  },
+  {
+    "id": "life-fitness-insignia-series-abdominal",
+    "name": "Abdominal",
+    "muscle": "코어",
+    "equipment": "life-fitness-insignia-series-abdominal",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "고립",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      10,
+      15
+    ]
+  },
+  {
+    "id": "life-fitness-insignia-series-biceps-curl-dependent",
+    "name": "Biceps Curl-Dependent",
+    "muscle": "팔",
+    "equipment": "life-fitness-insignia-series-biceps-curl-dependent",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "고립",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      10,
+      15
+    ]
+  },
+  {
+    "id": "life-fitness-insignia-series-hip-abduction",
+    "name": "Hip Abduction",
+    "muscle": "하체",
+    "equipment": "life-fitness-insignia-series-hip-abduction",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "고립",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      10,
+      15
+    ]
+  },
+  {
+    "id": "life-fitness-insignia-series-row",
+    "name": "Row",
+    "muscle": "등",
+    "equipment": "life-fitness-insignia-series-row",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "life-fitness-insignia-series-seated-leg-press",
+    "name": "Seated Leg Press",
+    "muscle": "하체",
+    "equipment": "life-fitness-insignia-series-seated-leg-press",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "life-fitness-insignia-series-seated-leg-curl",
+    "name": "Seated Leg Curl",
+    "muscle": "하체",
+    "equipment": "life-fitness-insignia-series-seated-leg-curl",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "고립",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      10,
+      15
+    ]
+  },
+  {
+    "id": "life-fitness-insignia-series-shoulder-press",
+    "name": "Shoulder Press",
+    "muscle": "어깨",
+    "equipment": "life-fitness-insignia-series-shoulder-press",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "life-fitness-insignia-series-leg-extension",
+    "name": "Leg Extension",
+    "muscle": "하체",
+    "equipment": "life-fitness-insignia-series-leg-extension",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "고립",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      10,
+      15
+    ]
+  },
+  {
+    "id": "life-fitness-insignia-pectoral-fly-rear-deltoid",
+    "name": "Pectoral Fly/Rear Deltoid",
+    "muscle": "가슴",
+    "equipment": "life-fitness-insignia-pectoral-fly-rear-deltoid",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "고립",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      10,
+      15
+    ]
+  },
+  {
+    "id": "free-motion-squat",
+    "name": "Squat",
+    "muscle": "하체",
+    "equipment": "free-motion-squat",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "technogym-pure-chest-press",
+    "name": "Chest Press",
+    "muscle": "가슴",
+    "equipment": "technogym-pure-chest-press",
+    "category": "플레이트 머신",
+    "machineType": "PLATE_LOADED",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "technogym-pure-incline-chest-press",
+    "name": "Incline Chest Press",
+    "muscle": "가슴",
+    "equipment": "technogym-pure-incline-chest-press",
+    "category": "플레이트 머신",
+    "machineType": "PLATE_LOADED",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "technogym-pure-low-row",
+    "name": "Low Row",
+    "muscle": "등",
+    "equipment": "technogym-pure-low-row",
+    "category": "플레이트 머신",
+    "machineType": "PLATE_LOADED",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "technogym-pure-pulldown",
+    "name": "Pulldown",
+    "muscle": "등",
+    "equipment": "technogym-pure-pulldown",
+    "category": "플레이트 머신",
+    "machineType": "PLATE_LOADED",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "technogym-pure-row",
+    "name": "Row",
+    "muscle": "등",
+    "equipment": "technogym-pure-row",
+    "category": "플레이트 머신",
+    "machineType": "PLATE_LOADED",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "technogym-pure-shoulder-press",
+    "name": "Shoulder Press",
+    "muscle": "어깨",
+    "equipment": "technogym-pure-shoulder-press",
+    "category": "플레이트 머신",
+    "machineType": "PLATE_LOADED",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "technogym-pure-wide-chest-press",
+    "name": "Wide Chest Press",
+    "muscle": "가슴",
+    "equipment": "technogym-pure-wide-chest-press",
+    "category": "플레이트 머신",
+    "machineType": "PLATE_LOADED",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "hammer-strength-iso-lateral-bench-press",
+    "name": "Iso-Lateral Bench Press",
+    "muscle": "가슴",
+    "equipment": "hammer-strength-iso-lateral-bench-press",
+    "category": "플레이트 머신",
+    "machineType": "PLATE_LOADED",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "hammer-strength-iso-lateral-incline-press",
+    "name": "Iso-Lateral Incline Press",
+    "muscle": "가슴",
+    "equipment": "hammer-strength-iso-lateral-incline-press",
+    "category": "플레이트 머신",
+    "machineType": "PLATE_LOADED",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "hammer-strength-iso-lateral-shoulder-press",
+    "name": "Iso-Lateral Shoulder Press",
+    "muscle": "어깨",
+    "equipment": "hammer-strength-iso-lateral-shoulder-press",
+    "category": "플레이트 머신",
+    "machineType": "PLATE_LOADED",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "hammer-strength-seated-dip",
+    "name": "Seated Dip",
+    "muscle": "가슴",
+    "equipment": "hammer-strength-seated-dip",
+    "category": "플레이트 머신",
+    "machineType": "PLATE_LOADED",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "usp-leverage-lat-pulldown",
+    "name": "Lat Pulldown",
+    "muscle": "등",
+    "equipment": "usp-leverage-lat-pulldown",
+    "category": "플레이트 머신",
+    "machineType": "PLATE_LOADED",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "usp-leverage-chest-press",
+    "name": "Chest Press",
+    "muscle": "가슴",
+    "equipment": "usp-leverage-chest-press",
+    "category": "플레이트 머신",
+    "machineType": "PLATE_LOADED",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "usp-leverage-low-row",
+    "name": "Low Row",
+    "muscle": "등",
+    "equipment": "usp-leverage-low-row",
+    "category": "플레이트 머신",
+    "machineType": "PLATE_LOADED",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "usp-leverage-t-bar-row",
+    "name": "T-Bar-Row",
+    "muscle": "등",
+    "equipment": "usp-leverage-t-bar-row",
+    "category": "플레이트 머신",
+    "machineType": "PLATE_LOADED",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "bootybuilder-platinum-v4-hip-thrust",
+    "name": "Platinum V4(Hip thrust)",
+    "muscle": "하체",
+    "equipment": "bootybuilder-platinum-v4-hip-thrust",
+    "category": "플레이트 머신",
+    "machineType": "PLATE_LOADED",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "gymboxx-seated-abduction",
+    "name": "Seated Abduction",
+    "muscle": "하체",
+    "equipment": "gymboxx-seated-abduction",
+    "category": "플레이트 머신",
+    "machineType": "PLATE_LOADED",
+    "type": "고립",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      10,
+      15
+    ]
+  },
+  {
+    "id": "life-fitness-signature-linear-leg-press",
+    "name": "Linear-Leg-Press",
+    "muscle": "하체",
+    "equipment": "life-fitness-signature-linear-leg-press",
+    "category": "플레이트 머신",
+    "machineType": "PLATE_LOADED",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "powertec-levergym-calf-raise-and-squat-machine",
+    "name": "Calf Raise and Squat Machine",
+    "muscle": "하체",
+    "equipment": "powertec-levergym-calf-raise-and-squat-machine",
+    "category": "플레이트 머신",
+    "machineType": "PLATE_LOADED",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "hammer-strength-olympic-flat-bench",
+    "name": "Olympic Flat Bench",
+    "muscle": "가슴",
+    "equipment": "hammer-strength-olympic-flat-bench",
+    "category": "프리웨이트",
+    "machineType": "OLYMPIC_BENCH",
+    "type": "고립",
+    "assist": false,
+    "setScheme": "straight",
+    "sets": 3,
+    "repRange": [
+      10,
+      15
+    ]
+  },
+  {
+    "id": "hammer-strength-olympic-incline-bench",
+    "name": "Olympic Incline Bench",
+    "muscle": "가슴",
+    "equipment": "hammer-strength-olympic-incline-bench",
+    "category": "프리웨이트",
+    "machineType": "OLYMPIC_BENCH",
+    "type": "고립",
+    "assist": false,
+    "setScheme": "straight",
+    "sets": 3,
+    "repRange": [
+      10,
+      15
+    ]
+  },
+  {
+    "id": "free-motion-free-motion-epic-fly-f806",
+    "name": "Free Motion Epic Fly F806",
+    "muscle": "가슴",
+    "equipment": "free-motion-free-motion-epic-fly-f806",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "고립",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      10,
+      15
+    ]
+  },
+  {
+    "id": "technogym-pure-pullover",
+    "name": "Pullover",
+    "muscle": "등",
+    "equipment": "technogym-pure-pullover",
+    "category": "플레이트 머신",
+    "machineType": "PLATE_LOADED",
+    "type": "복합",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      6,
+      10
+    ]
+  },
+  {
+    "id": "life-fitness-optima-series-bicep-curl-osbc",
+    "name": "Bicep Curl OSBC",
+    "muscle": "팔",
+    "equipment": "life-fitness-optima-series-bicep-curl-osbc",
+    "category": "핀 머신",
+    "machineType": "PIN",
+    "type": "고립",
+    "assist": false,
+    "setScheme": "pyramid",
+    "sets": 3,
+    "repRange": [
+      10,
+      15
+    ]
+  }
+]
