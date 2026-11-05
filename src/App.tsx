@@ -338,12 +338,28 @@ export default function App() {
           {session.exercises.map((ex, ei) => (
             <div className="card ex" key={ex.id + ei}>
               <div className="ex-head">
-                <div>
+                {ex.image && (
+                  <img
+                    className="ex-img"
+                    src={ex.image}
+                    alt={ex.name}
+                    loading="lazy"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
+                  />
+                )}
+                <div className="ex-info">
                   <div className="ex-name">{ex.name}</div>
                   <div className="ex-meta">
                     {ex.category} · {SCHEME_LABEL[ex.setScheme] ?? ex.setScheme}
                     {ex.assist ? ' · 보조' : ''}
                   </div>
+                  {ex.location && (
+                    <div className="ex-loc">
+                      📍 {ex.location} <span className="ex-loc-note">(브랜드·라인 참고)</span>
+                    </div>
+                  )}
                 </div>
               </div>
               <table className="sets">
@@ -364,13 +380,18 @@ export default function App() {
                         <input
                           type="number"
                           inputMode="decimal"
+                          min={0}
+                          step={2.5}
                           value={s.weight ?? ''}
                           placeholder="-"
-                          onChange={(e) =>
+                          onChange={(e) => {
+                            const v = e.target.value;
+                            const n = Number(v);
+                            // 음수·NaN 입력 거부(유효하지 않은 중량이 다음 추천 기준이 되는 것 방지)
                             patchSet(ei, si, {
-                              weight: e.target.value === '' ? null : Number(e.target.value),
-                            })
-                          }
+                              weight: v === '' || !Number.isFinite(n) || n < 0 ? null : n,
+                            });
+                          }}
                         />
                       </td>
                       <td>

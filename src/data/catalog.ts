@@ -15,6 +15,14 @@ export async function loadCatalog(): Promise<Catalog> {
     fetch(`${base}data/exercises.json`).then((r) => r.json() as Promise<Exercise[]>),
     fetch(`${base}data/equipment.json`).then((r) => r.json() as Promise<Equipment[]>),
   ]);
-  cache = { exercises, equipment };
+  // 로컬(상대) 이미지 경로는 앱 base를 붙여 해석(GitHub Pages의 /<repo>/ 대응).
+  // 과거 원격 http URL은 그대로 둔다.
+  cache = {
+    exercises,
+    equipment: equipment.map((q) => ({
+      ...q,
+      image: q.image && !/^https?:\/\//i.test(q.image) ? `${base}${q.image}` : q.image,
+    })),
+  };
   return cache;
 }

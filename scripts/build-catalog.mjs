@@ -7,6 +7,7 @@
 import { writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { downloadImages } from './catalog-images.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const GYM_ID = 90;
@@ -91,6 +92,15 @@ const exercises = list
     };
   });
 
+// 기구 이미지를 같은 출처로 셀프 호스팅(오프라인 캐시 가능). image를 로컬 상대경로로 교체.
+console.log('downloading equipment images...');
+const imageMap = await downloadImages(
+  equipment.map((q) => ({ id: q.id, imageUrl: q.image })),
+  ROOT,
+);
+// 다운로드 실패 시 원본 원격 URL을 보존(온라인 표시 유지 + npm run images 재시도 가능).
+for (const q of equipment) q.image = imageMap.get(q.id) ?? q.image;
+
 await mkdir(path.join(ROOT, 'public', 'data'), { recursive: true });
 await writeFile(path.join(ROOT, 'public', 'data', 'equipment.json'), JSON.stringify(equipment, null, 2), 'utf8');
 await writeFile(path.join(ROOT, 'public', 'data', 'exercises.json'), JSON.stringify(exercises, null, 2), 'utf8');
@@ -104,3 +114,12 @@ console.log(`gym: ${raw.name} (id ${raw.id})`);
 console.log(`machines: ${list.length} | exercises: ${exercises.length}`);
 console.log('exercises by muscle:', byMuscle);
 console.log('equipment by typeDetail:', byType);
+
+// 오프라인 보장: 다운로드 실패로 원격 URL이 남은 항목이 있으면 실패 코드로 종료.
+// (equipment.json은 이미 기록됐으므로 `npm run images`로 재시도 가능)
+const stillRemote = equipment.filter((q) => /^https?:\/\//i.test(q.image ?? '')).map((q) => q.id);
+if (stillRemote.length) {
+  console.error(`✗ 원격 URL로 남은 이미지 ${stillRemote.length}건(오프라인 미캐시). 재시도: npm run images`);
+  console.error(`  ${stillRemote.join(', ')}`);
+  process.exitCode = 1;
+}

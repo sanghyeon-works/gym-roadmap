@@ -9,7 +9,7 @@
     "typeDetail": "PIN",
     "bodyPart": "코어",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Pin_MTS_Abdominal-Crunch.png"
+    "image": "data/equipment-images/hammer-strength-mts-abdominal-crunch.png"
   },
   {
     "id": "hammer-strength-mts-iso-lateral-biceps-curl",
@@ -21,7 +21,7 @@
     "typeDetail": "PIN",
     "bodyPart": "팔",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Pin_MTS_Iso-Lateral-Biceps-Curl.png"
+    "image": "data/equipment-images/hammer-strength-mts-iso-lateral-biceps-curl.png"
   },
   {
     "id": "hammer-strength-mts-iso-lateral-decline-press",
@@ -33,7 +33,7 @@
     "typeDetail": "PIN",
     "bodyPart": "가슴",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Pin_MTS_Iso-Lateral-Decline-Press.png"
+    "image": "data/equipment-images/hammer-strength-mts-iso-lateral-decline-press.png"
   },
   {
     "id": "hammer-strength-mts-iso-lateral-front-pulldown",
@@ -45,7 +45,7 @@
     "typeDetail": "PIN",
     "bodyPart": "등",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Pin_MTS_Iso-Lateral-Front-Pulldown.png"
+    "image": "data/equipment-images/hammer-strength-mts-iso-lateral-front-pulldown.png"
   },
   {
     "id": "hammer-strength-mts-iso-lateral-high-row",
@@ -57,7 +57,7 @@
     "typeDetail": "PIN",
     "bodyPart": "등",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Pin_MTS_Iso-Lateral-High-Row.png"
+    "image": "data/equipment-images/hammer-strength-mts-iso-lateral-high-row.png"
   },
   {
     "id": "hammer-strength-mts-iso-lateral-shoulder-press",
@@ -69,7 +69,7 @@
     "typeDetail": "PIN",
     "bodyPart": "어깨",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Pin_MTS_Iso-Lateral-Shoulder-Press.png"
+    "image": "data/equipment-images/hammer-strength-mts-iso-lateral-shoulder-press.png"
   },
   {
     "id": "life-fitness-optima-series-abdominal",
@@ -81,7 +81,7 @@
     "typeDetail": "PIN",
     "bodyPart": "코어",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Optima-Series_Abdominal.png"
+    "image": "data/equipment-images/life-fitness-optima-series-abdominal.png"
   },
   {
     "id": "life-fitness-optima-series-chest-press",
@@ -93,7 +93,7 @@
     "typeDetail": "PIN",
     "bodyPart": "가슴",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Optima-Series_Chest-Press.png"
+    "image": "data/equipment-images/life-fitness-optima-series-chest-press.png"
   },
   {
     "id": "life-fitness-optima-series-lat-pulldown",
@@ -105,7 +105,7 @@
     "typeDetail": "PIN",
     "bodyPart": "등",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Optima-Series_Lat-Pulldown.png"
+    "image": "data/equipment-images/life-fitness-optima-series-lat-pulldown.png"
   },
   {
     "id": "life-fitness-optima-series-leg-curl",
@@ -117,7 +117,7 @@
     "typeDetail": "PIN",
     "bodyPart": "하체",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Optima-Series_Leg-Curl.png"
+    "image": "data/equipment-images/life-fitness-optima-series-leg-curl.png"
   },
   {
     "id": "life-fitness-optima-series-leg-extension",
@@ -129,7 +129,7 @@
     "typeDetail": "PIN",
     "bodyPart": "하체",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Optima-Series_Leg-Extension.png"
+    "image": "data/equipment-images/life-fitness-optima-series-leg-extension.png"
   },
   {
     "id": "life-fitness-optima-series-leg-press",
@@ -141,7 +141,7 @@
     "typeDetail": "PIN",
     "bodyPart": "하체",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Optima-Series_Leg-Press.png"
+    "image": "data/equipment-images/life-fitness-optima-series-leg-press.png"
   },
   {
     "id": "life-fitness-optima-series-seated-row",
@@ -153,7 +153,7 @@
     "typeDetail": "PIN",
     "bodyPart": "등",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Optima-Series_Seated-Row.png"
+    "image": "data/equipment-images/life-fitness-optima-series-seated-row.png"
   },
   {
     "id": "life-fitness-optima-series-shoulder-press",
@@ -165,7 +165,7 @@
     "typeDetail": "PIN",
     "bodyPart": "어깨",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Optima-Series_Shoulder-Press.png"
+    "image": "data/equipment-images/life-fitness-optima-series-shoulder-press.png"
   },
   {
     "id": "life-fitness-optima-series-tricep-extension",
@@ -177,7 +177,7 @@
     "typeDetail": "PIN",
     "bodyPart": "팔",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Optima-Series_Tricep-Extension.png"
+    "image": "data/equipment-images/life-fitness-optima-series-tricep-extension.png"
   },
   {
     "id": "life-fitness-pro2-series-assist-dip-chin",
@@ -189,7 +189,7 @@
     "typeDetail": "PIN",
     "bodyPart": "가슴",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Pro2-Series_Assist-Dip-Chin.png"
+    "image": "data/equipment-images/life-fitness-pro2-series-assist-dip-chin.png"
   },
   {
     "id": "life-fitness-pro2-series-lat-pulldown",
@@ -201,7 +201,7 @@
     "typeDetail": "PIN",
     "bodyPart": "등",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Pro2-Series_Lat-Pulldown.png"
+    "image": "data/equipment-images/life-fitness-pro2-series-lat-pulldown.png"
   },
   {
     "id": "life-fitness-insignia-series-pulldown",
@@ -213,7 +213,7 @@
     "typeDetail": "PIN",
     "bodyPart": "등",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Pulldown.png"
+    "image": "data/equipment-images/life-fitness-insignia-series-pulldown.png"
   },
   {
     "id": "life-fitness-insignia-series-triceps-press",
@@ -225,7 +225,7 @@
     "typeDetail": "PIN",
     "bodyPart": "팔",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Triceps-Press.png"
+    "image": "data/equipment-images/life-fitness-insignia-series-triceps-press.png"
   },
   {
     "id": "life-fitness-insignia-series-chest-press",
@@ -237,7 +237,7 @@
     "typeDetail": "PIN",
     "bodyPart": "가슴",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Chest-Press.png"
+    "image": "data/equipment-images/life-fitness-insignia-series-chest-press.png"
   },
   {
     "id": "life-fitness-insignia-series-hip-adduction",
@@ -249,7 +249,7 @@
     "typeDetail": "PIN",
     "bodyPart": "하체",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Hip-Adduction.png"
+    "image": "data/equipment-images/life-fitness-insignia-series-hip-adduction.png"
   },
   {
     "id": "life-fitness-insignia-series-abdominal",
@@ -261,7 +261,7 @@
     "typeDetail": "PIN",
     "bodyPart": "코어",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Abdominal.png"
+    "image": "data/equipment-images/life-fitness-insignia-series-abdominal.png"
   },
   {
     "id": "life-fitness-insignia-series-biceps-curl-dependent",
@@ -273,7 +273,7 @@
     "typeDetail": "PIN",
     "bodyPart": "팔",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Biceps-Curl.png"
+    "image": "data/equipment-images/life-fitness-insignia-series-biceps-curl-dependent.png"
   },
   {
     "id": "life-fitness-insignia-series-hip-abduction",
@@ -285,7 +285,7 @@
     "typeDetail": "PIN",
     "bodyPart": "하체",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Hip-Abduction.png"
+    "image": "data/equipment-images/life-fitness-insignia-series-hip-abduction.png"
   },
   {
     "id": "life-fitness-insignia-series-row",
@@ -297,7 +297,7 @@
     "typeDetail": "PIN",
     "bodyPart": "등",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Row.png"
+    "image": "data/equipment-images/life-fitness-insignia-series-row.png"
   },
   {
     "id": "life-fitness-insignia-series-seated-leg-press",
@@ -309,7 +309,7 @@
     "typeDetail": "PIN",
     "bodyPart": "하체",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Seated-Leg-Press.png"
+    "image": "data/equipment-images/life-fitness-insignia-series-seated-leg-press.png"
   },
   {
     "id": "life-fitness-insignia-series-seated-leg-curl",
@@ -321,7 +321,7 @@
     "typeDetail": "PIN",
     "bodyPart": "하체",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Seated-Leg-Curl.png"
+    "image": "data/equipment-images/life-fitness-insignia-series-seated-leg-curl.png"
   },
   {
     "id": "life-fitness-insignia-series-shoulder-press",
@@ -333,7 +333,7 @@
     "typeDetail": "PIN",
     "bodyPart": "어깨",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Shoulder-Press.png"
+    "image": "data/equipment-images/life-fitness-insignia-series-shoulder-press.png"
   },
   {
     "id": "life-fitness-insignia-series-leg-extension",
@@ -345,7 +345,7 @@
     "typeDetail": "PIN",
     "bodyPart": "하체",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia-Series_Leg-Extension.png"
+    "image": "data/equipment-images/life-fitness-insignia-series-leg-extension.png"
   },
   {
     "id": "life-fitness-insignia-pectoral-fly-rear-deltoid",
@@ -357,7 +357,7 @@
     "typeDetail": "PIN",
     "bodyPart": "가슴",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Insignia_Pectoral-Fly_Rear-Deltoid.png"
+    "image": "data/equipment-images/life-fitness-insignia-pectoral-fly-rear-deltoid.png"
   },
   {
     "id": "free-motion-squat",
@@ -369,7 +369,7 @@
     "typeDetail": "PIN",
     "bodyPart": "하체",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Preemotion_Pin_Squat.png"
+    "image": "data/equipment-images/free-motion-squat.png"
   },
   {
     "id": "hoist-hd-dual-pulley-system",
@@ -381,7 +381,7 @@
     "typeDetail": "PIN",
     "bodyPart": null,
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Hoist_Pin_HD_Dual-Pulley-System.png"
+    "image": "data/equipment-images/hoist-hd-dual-pulley-system.png"
   },
   {
     "id": "life-fitness-signature-series-multi-jungle-5-stack",
@@ -393,7 +393,7 @@
     "typeDetail": "CABLE_STATION",
     "bodyPart": null,
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Cables_Signature-Series_Multi-Jungle(5-Stack).png"
+    "image": "data/equipment-images/life-fitness-signature-series-multi-jungle-5-stack.png"
   },
   {
     "id": "technogym-pure-chest-press",
@@ -405,7 +405,7 @@
     "typeDetail": "PLATE_LOADED",
     "bodyPart": "가슴",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/TechnoGym_Plate-Loaded_Pure_Chest-Press.png"
+    "image": "data/equipment-images/technogym-pure-chest-press.png"
   },
   {
     "id": "technogym-pure-incline-chest-press",
@@ -417,7 +417,7 @@
     "typeDetail": "PLATE_LOADED",
     "bodyPart": "가슴",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/TechnoGym_Plate-Loaded_Pure_Incline-Chest-Press.png"
+    "image": "data/equipment-images/technogym-pure-incline-chest-press.png"
   },
   {
     "id": "technogym-pure-low-row",
@@ -429,7 +429,7 @@
     "typeDetail": "PLATE_LOADED",
     "bodyPart": "등",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/TechnoGym_Plate-Loaded_Pure_Low-Row.png"
+    "image": "data/equipment-images/technogym-pure-low-row.png"
   },
   {
     "id": "technogym-pure-pulldown",
@@ -441,7 +441,7 @@
     "typeDetail": "PLATE_LOADED",
     "bodyPart": "등",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/TechnoGym_Plate-Loaded_Pure_Pulldown.png"
+    "image": "data/equipment-images/technogym-pure-pulldown.png"
   },
   {
     "id": "technogym-pure-row",
@@ -453,7 +453,7 @@
     "typeDetail": "PLATE_LOADED",
     "bodyPart": "등",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/TechnoGym_Plate-Loaded_Pure_Row.png"
+    "image": "data/equipment-images/technogym-pure-row.png"
   },
   {
     "id": "technogym-pure-shoulder-press",
@@ -465,7 +465,7 @@
     "typeDetail": "PLATE_LOADED",
     "bodyPart": "어깨",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/TechnoGym_Plate-Loaded_Pure_Shoulder-Press.png"
+    "image": "data/equipment-images/technogym-pure-shoulder-press.png"
   },
   {
     "id": "technogym-pure-wide-chest-press",
@@ -477,7 +477,7 @@
     "typeDetail": "PLATE_LOADED",
     "bodyPart": "가슴",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/TechnoGym_Plate-Loaded_Pure_Wide-Chest-Press.png"
+    "image": "data/equipment-images/technogym-pure-wide-chest-press.png"
   },
   {
     "id": "hammer-strength-iso-lateral-bench-press",
@@ -489,7 +489,7 @@
     "typeDetail": "PLATE_LOADED",
     "bodyPart": "가슴",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Plate-Loaded_Iso-Lateral-Bench-Press.png"
+    "image": "data/equipment-images/hammer-strength-iso-lateral-bench-press.png"
   },
   {
     "id": "hammer-strength-iso-lateral-incline-press",
@@ -501,7 +501,7 @@
     "typeDetail": "PLATE_LOADED",
     "bodyPart": "가슴",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Plate-Loaded_Iso-Lateral-Incline-Press.png"
+    "image": "data/equipment-images/hammer-strength-iso-lateral-incline-press.png"
   },
   {
     "id": "hammer-strength-iso-lateral-shoulder-press",
@@ -513,7 +513,7 @@
     "typeDetail": "PLATE_LOADED",
     "bodyPart": "어깨",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Plate-Loaded_Iso-Lateral-Shoulder-Press.png"
+    "image": "data/equipment-images/hammer-strength-iso-lateral-shoulder-press.png"
   },
   {
     "id": "hammer-strength-seated-dip",
@@ -525,7 +525,7 @@
     "typeDetail": "PLATE_LOADED",
     "bodyPart": "가슴",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Plate-Loaded_Seated-Dip.png"
+    "image": "data/equipment-images/hammer-strength-seated-dip.png"
   },
   {
     "id": "hammer-strength-smith-machine",
@@ -537,7 +537,7 @@
     "typeDetail": "SMITH",
     "bodyPart": null,
     "amount": 2,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Racks_Smith-Machine.png"
+    "image": "data/equipment-images/hammer-strength-smith-machine.png"
   },
   {
     "id": "usp-leverage-lat-pulldown",
@@ -549,7 +549,7 @@
     "typeDetail": "PLATE_LOADED",
     "bodyPart": "등",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/USP_Plate-Loaded_Leverage_Lat-Pulldown.png"
+    "image": "data/equipment-images/usp-leverage-lat-pulldown.png"
   },
   {
     "id": "usp-leverage-chest-press",
@@ -561,7 +561,7 @@
     "typeDetail": "PLATE_LOADED",
     "bodyPart": "가슴",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/USP_Plate-Loaded_Leverage_Chest+Press.png"
+    "image": "data/equipment-images/usp-leverage-chest-press.png"
   },
   {
     "id": "usp-leverage-low-row",
@@ -573,7 +573,7 @@
     "typeDetail": "PLATE_LOADED",
     "bodyPart": "등",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/USP_Plate-Loaded_Leverage_Low-Row.png"
+    "image": "data/equipment-images/usp-leverage-low-row.png"
   },
   {
     "id": "usp-leverage-t-bar-row",
@@ -585,7 +585,7 @@
     "typeDetail": "PLATE_LOADED",
     "bodyPart": "등",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/USP_PLATE_LOADED_Leverage_T-Bar-Row-5jCxt"
+    "image": "data/equipment-images/usp-leverage-t-bar-row.png"
   },
   {
     "id": "bootybuilder-platinum-v4-hip-thrust",
@@ -597,7 +597,7 @@
     "typeDetail": "PLATE_LOADED",
     "bodyPart": "하체",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/BootyBuilder_Plate-Loaded_Platinum-V4(Hip-thrust).png"
+    "image": "data/equipment-images/bootybuilder-platinum-v4-hip-thrust.png"
   },
   {
     "id": "gymboxx-seated-abduction",
@@ -609,7 +609,7 @@
     "typeDetail": "PLATE_LOADED",
     "bodyPart": "하체",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Gymboxx_Plate-Loaded_Seated-Abduction.png"
+    "image": "data/equipment-images/gymboxx-seated-abduction.png"
   },
   {
     "id": "life-fitness-signature-linear-leg-press",
@@ -621,7 +621,7 @@
     "typeDetail": "PLATE_LOADED",
     "bodyPart": "하체",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_PLATE_LOADED_Signature_Linear-Leg-Press-DIW-c"
+    "image": "data/equipment-images/life-fitness-signature-linear-leg-press.png"
   },
   {
     "id": "powertec-levergym-calf-raise-and-squat-machine",
@@ -633,7 +633,7 @@
     "typeDetail": "PLATE_LOADED",
     "bodyPart": "하체",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Powertec_Plate-Loaded_Levergym_Calf-Raise-and-Squat-Machine.png"
+    "image": "data/equipment-images/powertec-levergym-calf-raise-and-squat-machine.png"
   },
   {
     "id": "drax-nr20x",
@@ -645,7 +645,7 @@
     "typeDetail": "TREADMILL",
     "bodyPart": "유산소",
     "amount": 12,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/DRAX_Cardio_NR20X.png"
+    "image": "data/equipment-images/drax-nr20x.png"
   },
   {
     "id": "matrix-climbmill-c3x",
@@ -657,7 +657,7 @@
     "typeDetail": "STEPMILL",
     "bodyPart": "유산소",
     "amount": 5,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Matrix_Cardio_Climbmill-C3x.png"
+    "image": "data/equipment-images/matrix-climbmill-c3x.png"
   },
   {
     "id": "gaonfitness-fb150",
@@ -669,7 +669,7 @@
     "typeDetail": "CYCLE",
     "bodyPart": "유산소",
     "amount": 2,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Gaonfitness_Cardio_FB150.png"
+    "image": "data/equipment-images/gaonfitness-fb150.png"
   },
   {
     "id": "gaonfitness-fr150",
@@ -681,7 +681,7 @@
     "typeDetail": "CYCLE",
     "bodyPart": "유산소",
     "amount": 2,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Gaonfitness_CARDIO_FR150-DQIMQ"
+    "image": "data/equipment-images/gaonfitness-fr150.png"
   },
   {
     "id": "usp-half-rack-with-weightlifting-platform",
@@ -693,7 +693,7 @@
     "typeDetail": "PLATFORM_RACK",
     "bodyPart": null,
     "amount": 5,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/USP_RACKS_Half-Rack-with-Weightlifting-Platform.png"
+    "image": "data/equipment-images/usp-half-rack-with-weightlifting-platform.png"
   },
   {
     "id": "usp-dumbbell-set-2kg-20kg",
@@ -705,7 +705,7 @@
     "typeDetail": "DUMBBELL",
     "bodyPart": null,
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/USP_FREE-WEIGHT_Dumbbell-2kg-20kg.png"
+    "image": "data/equipment-images/usp-dumbbell-set-2kg-20kg.png"
   },
   {
     "id": "usp-dumbbell-set-22kg-40kg",
@@ -717,7 +717,7 @@
     "typeDetail": "DUMBBELL",
     "bodyPart": null,
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/USP_FREE-WEIGHT_Dumbbell-22kg-40kg.png"
+    "image": "data/equipment-images/usp-dumbbell-set-22kg-40kg.png"
   },
   {
     "id": "usp-dumbbell-set-42kg-60kg",
@@ -729,7 +729,7 @@
     "typeDetail": "DUMBBELL",
     "bodyPart": null,
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/USP_FREE-WEIGHT_Dumbbell-42kg-60kg.png"
+    "image": "data/equipment-images/usp-dumbbell-set-42kg-60kg.png"
   },
   {
     "id": "usp-fixed-barbell-set-10kg-30kg",
@@ -741,7 +741,7 @@
     "typeDetail": "FIXED_BARBELL",
     "bodyPart": null,
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/USP_FREE-WEIGHT_Fixed-Barbell-10kg-30kg.png"
+    "image": "data/equipment-images/usp-fixed-barbell-set-10kg-30kg.png"
   },
   {
     "id": "usp-fixed-ez-curl-barbell-set-10kg-30kg",
@@ -753,7 +753,7 @@
     "typeDetail": "FIXED_BARBELL",
     "bodyPart": null,
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/USP_FREE-WEIGHT_Fixed-Ez-Curl-Barbell-10kg-30kg.png"
+    "image": "data/equipment-images/usp-fixed-ez-curl-barbell-set-10kg-30kg.png"
   },
   {
     "id": "hammer-strength-olympic-flat-bench",
@@ -765,7 +765,7 @@
     "typeDetail": "OLYMPIC_BENCH",
     "bodyPart": "가슴",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Benches_Olympic-Flat-Bench.png"
+    "image": "data/equipment-images/hammer-strength-olympic-flat-bench.png"
   },
   {
     "id": "hammer-strength-olympic-incline-bench",
@@ -777,7 +777,7 @@
     "typeDetail": "OLYMPIC_BENCH",
     "bodyPart": "가슴",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Hammer-Strength_Benches_Olympic-Incline-Bench.png"
+    "image": "data/equipment-images/hammer-strength-olympic-incline-bench.png"
   },
   {
     "id": "free-motion-free-motion-epic-fly-f806",
@@ -789,7 +789,7 @@
     "typeDetail": "PIN",
     "bodyPart": "가슴",
     "amount": 1,
-    "image": "https://gymboxx-prod.s3.ap-northeast-2.amazonaws.com/machine/Free-Motion_PIN_Free-Motion-Epic-Fly-F806-JEqma"
+    "image": "data/equipment-images/free-motion-free-motion-epic-fly-f806.png"
   },
   {
     "id": "technogym-pure-pullover",
@@ -801,7 +801,7 @@
     "typeDetail": "PLATE_LOADED",
     "bodyPart": "등",
     "amount": 1,
-    "image": "https://gymboxx-prod.s3.ap-northeast-2.amazonaws.com/machine/TechnoGym_PLATE_LOADED_Pure_Pullover-XcS-C"
+    "image": "data/equipment-images/technogym-pure-pullover.png"
   },
   {
     "id": "life-fitness-optima-series-bicep-curl-osbc",
@@ -813,6 +813,6 @@
     "typeDetail": "PIN",
     "bodyPart": "팔",
     "amount": 1,
-    "image": "https://gymboxx-images-prod.supp.fitness/machine/Life-Fitness_Pin_Optima_Bicep-Curl-OSBC.png"
+    "image": "data/equipment-images/life-fitness-optima-series-bicep-curl-osbc.png"
   }
 ]

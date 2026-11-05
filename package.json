@@ -6,9 +6,10 @@
   "description": "짐박스 장승배기점 기구 기반 오늘의 운동 추천 + 로드맵 PWA",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "node scripts/validate-catalog.mjs && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "catalog": "node scripts/build-catalog.mjs"
+    "catalog": "node scripts/build-catalog.mjs",
+    "images": "node scripts/fetch-images.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
