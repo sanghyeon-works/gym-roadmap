@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react';
-import { MUSCLES, todayMuscle } from './engine/roadmap';
+import {
+  planWeek,
+  buildMacrocycle,
+  firstTrainedDate,
+  WEEKDAYS,
+  WEEK_ORDER,
+  type WeekPlan,
+  type Macrocycle,
+} from './engine/roadmap';
 import { loadCatalog, type Catalog } from './data/catalog';
 import { generateSession } from './engine/session';
 import { saveSession, lastTopWeights, allSessions } from './data/db';
@@ -11,9 +19,43 @@ const SCHEME_LABEL: Record<string, string> = {
   straight: '스트레이트',
 };
 
+const SCHED_KEY = 'gym-schedule';
+
+function loadSchedule(): number[] {
+  try {
+    const raw = localStorage.getItem(SCHED_KEY);
+    if (raw) {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) return arr.filter((n) => typeof n === 'number');
+    }
+  } catch {
+    /* 저장소 접근 실패는 기본값으로 */
+  }
+  return [1, 3, 5, 6]; // 기본: 월·수·금·토
+}
+
+function saveSchedule(s: number[]) {
+  try {
+    localStorage.setItem(SCHED_KEY, JSON.stringify(s));
+  } catch {
+    /* 무시 */
+  }
+}
+
+const STATE_BADGE: Record<string, string> = {
+  done: '완료 ✓',
+  today: '오늘',
+  missed: '놓침',
+  upcoming: '예정',
+};
+
 export default function App() {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
-  const [muscle, setMuscle] = useState<string>(todayMuscle());
+  const [history, setHistory] = useState<Session[]>([]);
+  const [schedule, setSchedule] = useState<number[]>(loadSchedule);
+  const [week, setWeek] = useState<WeekPlan | null>(null);
+  const [macro, setMacro] = useState<Macrocycle | null>(null);
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [lastWeights, setLastWeights] = useState<Record<string, number>>({});
   const [lastDate, setLastDate] = useState<string | null>(null);
@@ -21,21 +63,51 @@ export default function App() {
   const [statusError, setStatusError] = useState(false);
   const [ready, setReady] = useState(false);
 
+  function recompute(sched: number[], hist: Session[]) {
+    const wp = planWeek(hist, sched);
+    setWeek(wp);
+    setSelectedDate((wp.today ?? wp.next ?? wp.entries[0])?.date ?? null);
+    setMacro(buildMacrocycle(firstTrainedDate(hist)));
+  }
+
   useEffect(() => {
-    // 카탈로그 로드는 필수. 과거 기록 읽기는 실패해도 빈 기록으로 진행(저장소 오류가 생성을 막지 않도록).
     const weightsSettled = lastTopWeights().then(setLastWeights).catch(() => setLastWeights({}));
-    allSessions().then((s) => setLastDate(s[0]?.date ?? null)).catch(() => {});
-    Promise.all([loadCatalog().then(setCatalog), weightsSettled])
+    const historySettled = allSessions()
+      .then((s) => {
+        setHistory(s);
+        setLastDate(s[0]?.date ?? null);
+        recompute(schedule, s);
+      })
+      .catch(() => recompute(schedule, [])); // 이력 읽기 실패해도 기본 일정으로 생성 가능하게
+    Promise.all([loadCatalog().then(setCatalog), weightsSettled, historySettled])
       .then(() => setReady(true))
       .catch(() => {
         setStatus('카탈로그를 불러오지 못했어요.');
         setStatusError(true);
       });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  function toggleDay(wd: number) {
+    const next = schedule.includes(wd) ? schedule.filter((d) => d !== wd) : [...schedule, wd];
+    setSchedule(next);
+    saveSchedule(next);
+    recompute(next, history);
+  }
+
+  const selEntry =
+    week?.entries.find((e) => e.date === selectedDate) ?? week?.today ?? week?.next ?? null;
+
   function generate() {
-    if (!catalog) return;
-    setSession(generateSession(muscle, catalog, lastWeights));
+    if (!catalog || !selEntry) return;
+    // 기록 날짜를 '선택한 일정 슬롯'에 맞추고, 현재 단계의 반복수·강도를 반영.
+    setSession(
+      generateSession(selEntry.day, catalog, lastWeights, {
+        date: selEntry.date,
+        repRange: macro?.current?.repRange,
+        weightFactor: macro?.current?.weightFactor,
+      }),
+    );
     setStatus('');
     setStatusError(false);
   }
@@ -74,7 +146,6 @@ export default function App() {
 
   async function save() {
     if (!session) return;
-    // 1) 저장 쓰기 — 실패 시에만 '저장 실패'로 처리하고 현재 세션은 유지
     try {
       await saveSession(session);
     } catch {
@@ -84,47 +155,178 @@ export default function App() {
     }
     setStatus('저장됨 ✓ (로컬 IndexedDB)');
     setStatusError(false);
-    // 2) 후속 조회는 파생 상태 갱신일 뿐 — 실패해도 저장 성공을 뒤집지 않음
     try {
       setLastWeights(await lastTopWeights());
-      setLastDate((await allSessions())[0]?.date ?? null);
+      const s = await allSessions();
+      setHistory(s);
+      setLastDate(s[0]?.date ?? null);
+      recompute(schedule, s);
     } catch {
       /* 갱신 실패는 조용히 무시 */
     }
   }
 
-  const available = catalog ? catalog.exercises.filter((e) => e.muscle === muscle).length : 0;
+  const todayWd = new Date().getDay();
+  const available =
+    catalog && selEntry
+      ? catalog.exercises.filter((e) => selEntry.day.muscles.some((m) => m === e.muscle)).length
+      : 0;
 
   return (
     <div className="app">
       <header className="top">
         <div>
           <h1>Gym Roadmap</h1>
-          <p className="sub">장승배기점 · 오늘의 운동</p>
+          <p className="sub">장승배기점 · 주 {schedule.length}일 로드맵</p>
         </div>
         {lastDate && <span className="pill">최근 기록 {lastDate}</span>}
       </header>
 
-      <section className="card">
-        <div className="label">오늘 부위</div>
-        <div className="chips">
-          {MUSCLES.map((m) => (
-            <button
-              key={m}
-              className={`chip ${m === muscle ? 'on' : ''}`}
-              onClick={() => setMuscle(m)}
-            >
-              {m}
+      {/* 오늘의 로드맵 */}
+      <section className={`card roadmap ${week?.isRest ? 'rest' : ''}`}>
+        {week && (
+          <>
+            <div className="rm-head">
+              <span className="rm-kicker">
+                오늘의 로드맵 · 이번 주 {week.weekDone}/{week.weekTarget}회
+              </span>
+              {week.doneToday && <span className="pill done">오늘 완료 ✓</span>}
+            </div>
+            <div className="rm-today">
+              {!week.isTrainingDay ? (
+                <>😴 오늘은 <b>쉬는 날</b></>
+              ) : week.doneToday ? (
+                <>✅ 오늘 완료 — 다음은 <b>{week.next?.day.name ?? '다음 주'}</b></>
+              ) : (
+                <>
+                  💪 오늘은 <b>{week.today?.day.name}</b>
+                  {week.today && week.today.day.focus !== week.today.day.name && (
+                    <span className="rm-focus"> {week.today.day.focus}</span>
+                  )}
+                </>
+              )}
+            </div>
+            <p className="rm-reason">{week.reason}</p>
+
+            {macro?.current && (
+              <p className="rm-phase">
+                📅 {macro.cycle}주기 {macro.currentWeek}주차 · <b>{macro.current.name}</b> —{' '}
+                {macro.current.repRange[0]}~{macro.current.repRange[1]}회 중심 · 강도{' '}
+                {macro.current.intensity}
+              </p>
+            )}
+
+            <div className="rm-recovery">
+              {week.recovery.map((r) => (
+                <span key={r.muscle} className={`rm-rec ${r.status}`}>
+                  {r.muscle}
+                  <em>{r.daysSince == null ? '—' : r.daysSince === 0 ? '오늘' : `${r.daysSince}일`}</em>
+                </span>
+              ))}
+            </div>
+          </>
+        )}
+
+        {/* 이번 주 운동 요일 선택 + 자동 배정 일정 */}
+        <div className="rm-pick">
+          <div className="pick-head">
+            <div className="label">이번 주 운동 요일</div>
+            <span className="muted">
+              {schedule.length}일 · {week?.split.length ?? 0}분할
+            </span>
+          </div>
+          <div className="weekday-row">
+            {WEEK_ORDER.map((wd) => (
+              <button
+                key={wd}
+                className={`wday ${schedule.includes(wd) ? 'on' : ''} ${
+                  wd === todayWd ? 'is-today' : ''
+                }`}
+                onClick={() => toggleDay(wd)}
+              >
+                {WEEKDAYS[wd]}
+              </button>
+            ))}
+          </div>
+
+          <ol className="week-plan">
+            {week?.entries.map((e) => (
+              <li
+                key={e.date}
+                className={`wp-item ${e.state} ${e.date === selectedDate ? 'sel' : ''}`}
+                onClick={() => setSelectedDate(e.date)}
+              >
+                <span className="wp-dot" />
+                <span className="wp-day">{e.label}</span>
+                <span className="wp-date">{e.date.slice(5)}</span>
+                <span className="wp-name">
+                  {e.day.name}
+                  {e.day.focus !== e.day.name && <em> {e.day.focus}</em>}
+                </span>
+                <span className={`tl-badge ${e.state}`}>{STATE_BADGE[e.state]}</span>
+              </li>
+            ))}
+            {week && week.entries.length === 0 && (
+              <li className="muted wp-empty">운동할 요일을 선택하세요</li>
+            )}
+          </ol>
+
+          <div className="row">
+            <span className="muted">
+              {ready
+                ? selEntry
+                  ? `${selEntry.day.name} · ${available}개 기구`
+                  : '요일을 선택하세요'
+                : '불러오는 중…'}
+            </span>
+            <button className="primary" onClick={generate} disabled={!ready || !selEntry}>
+              세션 생성
             </button>
-          ))}
-        </div>
-        <div className="row">
-          <span className="muted">{ready ? `${available}개 기구 사용 가능` : '불러오는 중…'}</span>
-          <button className="primary" onClick={generate} disabled={!ready}>
-            세션 생성
-          </button>
+          </div>
         </div>
       </section>
+
+      {/* 6개월 로드맵 (매크로사이클) */}
+      {macro && (
+        <section className="card macro">
+          <div className="tl-head">
+            <div className="label">6개월 로드맵</div>
+            <span className="rm-kicker">
+              {macro.cycle}주기 · {macro.currentWeek}/{macro.totalWeeks}주 · {macro.startDate} ~{' '}
+              {macro.endDate}
+            </span>
+          </div>
+          <div className="macro-bar">
+            {macro.phases.map((p) => (
+              <div key={p.key} className={`seg ${p.key} ${p.state}`} style={{ flex: p.weeks }}>
+                <span>{p.name}</span>
+              </div>
+            ))}
+            <div className="macro-cursor" style={{ left: `${macro.progress * 100}%` }} />
+          </div>
+          <ol className="phases">
+            {macro.phases.map((p) => (
+              <li key={p.key} className={`phase ${p.key} ${p.state}`}>
+                <span className="ph-dot" />
+                <div className="ph-main">
+                  <div className="ph-top">
+                    <b>{p.name}</b>
+                    <span className="ph-weeks">
+                      {p.startWeek}–{p.endWeek}주
+                    </span>
+                    {p.state === 'current' && <span className="tl-badge today">진행 중</span>}
+                    {p.state === 'done' && <span className="tl-badge done">완료 ✓</span>}
+                  </div>
+                  <div className="ph-meta">
+                    {p.repRange[0]}–{p.repRange[1]}회 · 강도 {p.intensity}
+                  </div>
+                  <div className="ph-goal">{p.goal}</div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       {status && <p className={statusError ? 'status error' : 'status'}>{status}</p>}
 
