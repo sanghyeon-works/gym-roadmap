@@ -1,8 +1,8 @@
 // 짐박스 장승배기점(gym 90) 머신 데이터를 받아 앱 카탈로그로 변환한다.
 //   입력:  https://prod.supp.fitness/public/gym/90/machines  (공개 API)
 //   출력:  data/source/gymboxx_gym90_machines.json  (원본 보존)
-//          data/equipment.json   (이 지점의 보유 장비)
-//          data/exercises.json   (근육군·세트스킴이 매핑된 운동 카탈로그)
+//          public/data/equipment.json   (이 지점의 보유 장비, 앱이 fetch)
+//          public/data/exercises.json   (근육군·세트스킴이 매핑된 운동 카탈로그)
 // 실행:  node scripts/build-catalog.mjs
 import { writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -23,9 +23,18 @@ const slug = (...parts) =>
   parts.filter(Boolean).join(' ').toLowerCase()
     .replace(/[^a-z0-9가-힣]+/g, '-').replace(/^-+|-+$/g, '');
 
-// 복합/고립 간단 판별(이름 기반 휴리스틱)
-const isCompound = (name) =>
-  /press|\brow\b|pulldown|pull-?down|\bpull\b|pullover|squat|dead|\bdip\b|leg[- ]?press|chin|jungle|lunge|thrust/i.test(name);
+// 복합/고립 판별: 팔·코어는 고립, 고립 키워드 우선, 그다음 복합 키워드.
+const ISOLATION_KW = /curl|extension|\bfly\b|raise|abduction|adduction|crunch|push-?down|pec|calf|shrug|kickback/i;
+const COMPOUND_KW = /press|\brow\b|pulldown|pull-?down|pullover|squat|dead|\bdip\b|leg[- ]?press|chin|jungle|lunge|thrust/i;
+// 애매한 복합기능 기구는 명시적으로 분류(키워드 규칙보다 우선)
+const TYPE_OVERRIDES = { 'Calf Raise and Squat Machine': '복합' };
+const classifyType = (m) => {
+  if (TYPE_OVERRIDES[m.name]) return TYPE_OVERRIDES[m.name];
+  if (m.bodyPart === 'ARM' || m.bodyPart === 'CORE') return '고립'; // 팔·코어는 단관절 고립
+  if (ISOLATION_KW.test(m.name)) return '고립';
+  if (COMPOUND_KW.test(m.name)) return '복합';
+  return '고립';
+};
 const isAssist = (name) => /assist/i.test(name);
 
 // 세트 스킴: 머신(핀/플레이트/케이블) = 오름 피라미드, 프리웨이트 = 스트레이트
@@ -34,7 +43,11 @@ const setSchemeFor = (m) => (m.type === 'FREE_WEIGHT' ? 'straight' : 'pyramid');
 const res = await fetch(API, { headers: { accept: 'application/json' } });
 if (!res.ok) throw new Error(`fetch failed: ${res.status}`);
 const raw = await res.json();
-const list = raw.gymMachineList ?? [];
+const list = raw.gymMachineList;
+if (!Array.isArray(list) || list.length === 0) {
+  const got = list === undefined ? 'undefined' : list === null ? 'null' : typeof list;
+  throw new Error(`unexpected API response: gymMachineList missing or empty (got ${got})`);
+}
 
 await mkdir(path.join(ROOT, 'data', 'source'), { recursive: true });
 await writeFile(
@@ -58,9 +71,11 @@ const equipment = list.map((m) => ({
 
 // 운동: 근육군이 있는 항목만(실제 웨이트 운동)
 const exercises = list
-  .filter((m) => STRENGTH_PARTS.includes(m.bodyPart))
+  // 프리웨이트(벤치·덤벨·바벨·랙)는 장비이지 개별 머신운동이 아니므로 제외
+  .filter((m) => STRENGTH_PARTS.includes(m.bodyPart) && m.type !== 'FREE_WEIGHT')
   .map((m) => {
-    const compound = isCompound(m.name);
+    const type = classifyType(m);
+    const compound = type === '복합';
     return {
       id: slug(m.machineBrand?.name, m.line, m.name),
       name: m.name,
@@ -68,7 +83,7 @@ const exercises = list
       equipment: slug(m.machineBrand?.name, m.line, m.name),
       category: CATEGORY[m.type] ?? m.type,
       machineType: m.typeDetail,
-      type: compound ? '복합' : '고립',
+      type,
       assist: isAssist(m.name),
       setScheme: setSchemeFor(m),
       sets: 3,
@@ -76,8 +91,9 @@ const exercises = list
     };
   });
 
-await writeFile(path.join(ROOT, 'data', 'equipment.json'), JSON.stringify(equipment, null, 2), 'utf8');
-await writeFile(path.join(ROOT, 'data', 'exercises.json'), JSON.stringify(exercises, null, 2), 'utf8');
+await mkdir(path.join(ROOT, 'public', 'data'), { recursive: true });
+await writeFile(path.join(ROOT, 'public', 'data', 'equipment.json'), JSON.stringify(equipment, null, 2), 'utf8');
+await writeFile(path.join(ROOT, 'public', 'data', 'exercises.json'), JSON.stringify(exercises, null, 2), 'utf8');
 
 const byMuscle = {};
 for (const e of exercises) byMuscle[e.muscle] = (byMuscle[e.muscle] ?? 0) + 1;

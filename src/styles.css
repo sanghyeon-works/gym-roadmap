@@ -1,0 +1,327 @@
+:root {
+  --bg: #0f1115;
+  --card: #171a21;
+  --card-2: #1f232c;
+  --line: #2a2f3a;
+  --text: #e8eaed;
+  --muted: #9aa0ab;
+  --accent: #4ade80;
+  --accent-ink: #052e16;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px 16px 64px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0 16px;
+}
+.top h1 { font-size: 20px; margin: 0; }
+.sub { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+
+.pill {
+  font-size: 12px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.label { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.chip {
+  background: var(--card-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.chip.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.chip { position: relative; }
+.chip .dot {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.chip.on .dot { background: var(--accent-ink); }
+
+/* 오늘의 로드맵 배너 */
+.card.roadmap {
+  background: linear-gradient(180deg, rgba(74, 222, 128, 0.12), var(--card) 60%);
+  border-color: rgba(74, 222, 128, 0.35);
+}
+.card.roadmap.rest {
+  background: linear-gradient(180deg, rgba(154, 160, 171, 0.14), var(--card) 60%);
+  border-color: var(--line);
+}
+.rm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rm-kicker { font-size: 12px; letter-spacing: 0.02em; color: var(--muted); }
+.pill.done { color: var(--accent); border-color: rgba(74, 222, 128, 0.4); }
+.rm-today { font-size: 19px; margin: 8px 0 2px; }
+.rm-today b { color: var(--accent); }
+.card.roadmap.rest .rm-today b { color: var(--text); }
+.rm-reason { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+
+.rm-track { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 12px; }
+.rm-step { display: inline-flex; align-items: center; gap: 4px; }
+.rm-node {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.rm-node.cur { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.rm-arrow { color: var(--muted); font-size: 12px; }
+
+.rm-recovery { display: flex; flex-wrap: wrap; gap: 6px; }
+.rm-rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.rm-rec em { font-style: normal; font-weight: 600; color: var(--text); }
+.rm-rec.ready { border-color: rgba(74, 222, 128, 0.4); }
+.rm-rec.ready em { color: var(--accent); }
+.rm-rec.recovering { border-color: rgba(248, 113, 113, 0.4); }
+.rm-rec.recovering em { color: #f87171; }
+
+.rm-focus { color: var(--muted); font-size: 15px; font-weight: 500; }
+.rm-phase {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 12px;
+  padding: 7px 10px;
+  background: var(--card-2);
+  border-radius: 8px;
+}
+.rm-phase b { color: var(--text); }
+
+/* 공통 헤더 */
+.tl-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tl-head .label { margin-bottom: 0; }
+
+/* 상태 뱃지 */
+.tl-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; border: 1px solid var(--line); color: var(--muted); }
+.tl-badge.done { color: var(--accent); border-color: rgba(74, 222, 128, 0.4); }
+.tl-badge.today { background: var(--accent); color: var(--accent-ink); font-weight: 600; border-color: var(--accent); }
+.tl-badge.missed { color: #f87171; border-color: rgba(248, 113, 113, 0.4); }
+.tl-badge.upcoming { color: var(--muted); }
+
+/* 병합: 오늘 카드 안의 주간 스케줄 */
+.rm-pick { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.pick-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+
+.weekday-row { display: flex; gap: 6px; margin: 10px 0 12px; }
+.wday {
+  flex: 1;
+  background: var(--card-2);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+.wday.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.wday.is-today { border-color: var(--accent); }
+.wday.is-today:not(.on) { color: var(--accent); }
+
+.week-plan { list-style: none; margin: 0 0 12px; padding: 0; }
+.wp-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+.wp-item.sel { border-color: var(--accent); background: rgba(74, 222, 128, 0.07); }
+.wp-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); flex: none; }
+.wp-item.done .wp-dot { background: var(--accent); }
+.wp-item.today .wp-dot { background: var(--accent); box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.2); }
+.wp-item.missed .wp-dot { background: #f87171; }
+.wp-day { font-size: 15px; font-weight: 700; min-width: 18px; }
+.wp-date { font-size: 12px; color: var(--muted); min-width: 42px; }
+.wp-name { flex: 1; font-size: 14px; font-weight: 600; }
+.wp-name em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 13px; }
+.wp-item.missed .wp-name, .wp-item.upcoming .wp-name { color: var(--text); }
+.wp-empty { padding: 12px 2px; }
+
+/* 6개월 로드맵 */
+.macro-bar {
+  position: relative;
+  display: flex;
+  gap: 3px;
+  margin: 12px 0 16px;
+  height: 30px;
+}
+.macro-bar .seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  border-radius: 6px;
+  color: var(--accent-ink);
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0.4;
+}
+.macro-bar .seg.current { opacity: 1; font-weight: 700; }
+.macro-bar .seg.done { opacity: 0.7; }
+.seg.adapt { background: #38bdf8; }
+.seg.hyper { background: #4ade80; }
+.seg.strength { background: #f59e0b; }
+.seg.peak { background: #f87171; }
+.seg.deload { background: #9aa0ab; }
+.macro-cursor {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--text);
+  box-shadow: 0 0 0 2px var(--card);
+  transform: translateX(-1px);
+}
+
+.phases { list-style: none; margin: 0; padding: 0; }
+.phase {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding: 10px 0 10px 18px;
+  border-left: 2px solid var(--line);
+}
+.phase:last-child { border-left-color: transparent; }
+.phase.upcoming { opacity: 0.55; }
+.ph-dot {
+  position: absolute;
+  left: -7px;
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--card-2);
+  border: 2px solid var(--line);
+}
+.phase.adapt.current .ph-dot, .phase.adapt.done .ph-dot { background: #38bdf8; border-color: #38bdf8; }
+.phase.hyper.current .ph-dot, .phase.hyper.done .ph-dot { background: #4ade80; border-color: #4ade80; }
+.phase.strength.current .ph-dot, .phase.strength.done .ph-dot { background: #f59e0b; border-color: #f59e0b; }
+.phase.peak.current .ph-dot, .phase.peak.done .ph-dot { background: #f87171; border-color: #f87171; }
+.phase.deload.current .ph-dot, .phase.deload.done .ph-dot { background: #9aa0ab; border-color: #9aa0ab; }
+.phase.current .ph-dot { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12); }
+
+.ph-top { display: flex; align-items: center; gap: 8px; }
+.ph-top b { font-size: 15px; }
+.ph-weeks { font-size: 12px; color: var(--muted); }
+.ph-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.ph-goal { font-size: 13px; margin-top: 3px; }
+.phase.current .ph-goal { color: var(--text); }
+
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.muted { color: var(--muted); font-size: 13px; }
+
+button.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.primary:disabled { opacity: 0.5; cursor: default; }
+button.primary.wide { width: 100%; padding: 14px; font-size: 16px; margin-top: 4px; }
+
+button.ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.status { color: var(--accent); font-size: 14px; margin: -4px 2px 12px; }
+.status.error { color: #f87171; }
+
+.ex-head { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.ex-name { font-size: 16px; font-weight: 600; }
+.ex-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+table.sets { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.sets th { color: var(--muted); font-weight: 500; font-size: 12px; text-align: left; padding: 4px 6px; }
+table.sets td { padding: 4px 6px; }
+table.sets tr.done td { opacity: 0.55; }
+table.sets input[type='number'] {
+  width: 72px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px;
+  font-size: 15px;
+}
+table.sets input[type='checkbox'] { width: 20px; height: 20px; accent-color: var(--accent); }
+
+button.x {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+}

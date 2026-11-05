@@ -294,13 +294,13 @@
     "equipment": "life-fitness-insignia-series-triceps-press",
     "category": "핀 머신",
     "machineType": "PIN",
-    "type": "복합",
+    "type": "고립",
     "assist": false,
     "setScheme": "pyramid",
     "sets": 3,
     "repRange": [
-      6,
-      10
+      10,
+      15
     ]
   },
   {
@@ -797,38 +797,6 @@
     "repRange": [
       6,
       10
-    ]
-  },
-  {
-    "id": "hammer-strength-olympic-flat-bench",
-    "name": "Olympic Flat Bench",
-    "muscle": "가슴",
-    "equipment": "hammer-strength-olympic-flat-bench",
-    "category": "프리웨이트",
-    "machineType": "OLYMPIC_BENCH",
-    "type": "고립",
-    "assist": false,
-    "setScheme": "straight",
-    "sets": 3,
-    "repRange": [
-      10,
-      15
-    ]
-  },
-  {
-    "id": "hammer-strength-olympic-incline-bench",
-    "name": "Olympic Incline Bench",
-    "muscle": "가슴",
-    "equipment": "hammer-strength-olympic-incline-bench",
-    "category": "프리웨이트",
-    "machineType": "OLYMPIC_BENCH",
-    "type": "고립",
-    "assist": false,
-    "setScheme": "straight",
-    "sets": 3,
-    "repRange": [
-      10,
-      15
     ]
   },
   {
