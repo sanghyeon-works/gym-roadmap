@@ -1,0 +1,9 @@
+# Cloudflare Pages 응답 헤더 규칙 (빌드 시 dist/_headers로 복사됨)
+
+# 서비스워커는 항상 재검증 — 새 배포가 바로 반영되도록(엣지/브라우저 캐시에 묶이지 않게)
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+# 해시 파일명이 붙은 빌드 산출물은 불변 — 길게 캐시해 재방문 데이터 절약
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

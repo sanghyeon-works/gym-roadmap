@@ -40,6 +40,8 @@ export interface SessionExercise {
   setScheme: SetScheme;
   assist: boolean;
   sets: WorkoutSet[];
+  image?: string | null; // 기구 사진 URL
+  location?: string | null; // 기구 위치(구역) — 현재는 브랜드·라인 기준 대체값
 }
 
 export interface Session {

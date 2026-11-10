@@ -65,8 +65,11 @@ export async function lastTopWeights(): Promise<Record<string, number>> {
   for (const s of sessions) {
     for (const ex of s.exercises) {
       if (ex.id in map) continue;
-      // 완료 표시된 세트만 실제 기록으로 인정(계획 중량이 다음 기준이 되는 것 방지)
-      const done = ex.sets.filter((x) => x.done && x.weight != null);
+      // 완료 표시된 세트만 실제 기록으로 인정(계획 중량이 다음 기준이 되는 것 방지).
+      // 음수·NaN만 제외하고 0kg은 유효 기록으로 인정(맨몸, 보조 머신의 '보조 0' 등).
+      const done = ex.sets.filter(
+        (x) => x.done && typeof x.weight === 'number' && Number.isFinite(x.weight) && x.weight >= 0,
+      );
       if (done.length === 0) continue;
       const weights = done.map((x) => x.weight as number);
       map[ex.id] = ex.assist ? Math.min(...weights) : Math.max(...weights);
