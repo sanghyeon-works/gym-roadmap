@@ -42,6 +42,53 @@ function saveSchedule(s: number[]) {
   }
 }
 
+const TIMES_KEY = 'gym-times';
+const DEFAULT_TIME = '19:00';
+const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+// 요일별 운동 시간(HH:MM). 키는 getDay(0=일).
+type DayTimes = Record<number, string>;
+
+function loadTimes(): DayTimes {
+  try {
+    const raw = localStorage.getItem(TIMES_KEY);
+    if (raw) {
+      const obj = JSON.parse(raw);
+      if (obj && typeof obj === 'object') {
+        const out: DayTimes = {};
+        for (const [k, v] of Object.entries(obj)) {
+          const wd = Number(k);
+          if (Number.isInteger(wd) && wd >= 0 && wd <= 6 && typeof v === 'string' && TIME_RE.test(v)) {
+            out[wd] = v;
+          }
+        }
+        return out;
+      }
+    }
+  } catch {
+    /* 저장소 접근 실패는 기본값으로 */
+  }
+  return {};
+}
+
+function saveTimes(t: DayTimes) {
+  try {
+    localStorage.setItem(TIMES_KEY, JSON.stringify(t));
+  } catch {
+    /* 무시 */
+  }
+}
+
+const MACRO_OPEN_KEY = 'gym-macro-open';
+
+function loadMacroOpen(): boolean {
+  try {
+    return localStorage.getItem(MACRO_OPEN_KEY) === '1';
+  } catch {
+    return false; // 기본: 접힘
+  }
+}
+
 const STATE_BADGE: Record<string, string> = {
   done: '완료 ✓',
   today: '오늘',
@@ -53,6 +100,8 @@ export default function App() {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [history, setHistory] = useState<Session[]>([]);
   const [schedule, setSchedule] = useState<number[]>(loadSchedule);
+  const [times, setTimes] = useState<DayTimes>(loadTimes);
+  const [macroOpen, setMacroOpen] = useState<boolean>(loadMacroOpen);
   const [week, setWeek] = useState<WeekPlan | null>(null);
   const [macro, setMacro] = useState<Macrocycle | null>(null);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
@@ -93,6 +142,32 @@ export default function App() {
     setSchedule(next);
     saveSchedule(next);
     recompute(next, history);
+  }
+
+  function toggleMacro() {
+    const next = !macroOpen;
+    setMacroOpen(next);
+    try {
+      localStorage.setItem(MACRO_OPEN_KEY, next ? '1' : '0');
+    } catch {
+      /* 무시 */
+    }
+  }
+
+  const timeOf = (wd: number) => times[wd] ?? DEFAULT_TIME;
+
+  function setDayTime(wd: number, value: string) {
+    if (!TIME_RE.test(value)) return; // 지우기 등 잘못된 값은 무시(기존 값 유지)
+    const next = { ...times, [wd]: value };
+    setTimes(next);
+    saveTimes(next);
+  }
+
+  function applyTimeToAll(value: string) {
+    const next = { ...times };
+    for (const wd of schedule) next[wd] = value;
+    setTimes(next);
+    saveTimes(next);
   }
 
   const selEntry =
@@ -203,6 +278,7 @@ export default function App() {
                   {week.today && week.today.day.focus !== week.today.day.name && (
                     <span className="rm-focus"> {week.today.day.focus}</span>
                   )}
+                  {week.today && <span className="rm-time"> ⏰ {timeOf(week.today.weekday)}</span>}
                 </>
               )}
             </div>
@@ -249,6 +325,34 @@ export default function App() {
             ))}
           </div>
 
+          {schedule.length > 0 && (
+            <div className="time-pick">
+              <div className="pick-head">
+                <div className="label">요일별 운동 시간</div>
+                {schedule.length > 1 && (
+                  <button
+                    className="link"
+                    onClick={() => applyTimeToAll(timeOf(WEEK_ORDER.find((d) => schedule.includes(d))!))}
+                  >
+                    첫 요일 시간으로 통일
+                  </button>
+                )}
+              </div>
+              <div className="time-grid">
+                {WEEK_ORDER.filter((wd) => schedule.includes(wd)).map((wd) => (
+                  <label key={wd} className="time-cell">
+                    <span>{WEEKDAYS[wd]}</span>
+                    <input
+                      type="time"
+                      value={timeOf(wd)}
+                      onChange={(e) => setDayTime(wd, e.target.value)}
+                    />
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
+
           <ol className="week-plan">
             {week?.entries.map((e) => (
               <li
@@ -258,7 +362,10 @@ export default function App() {
               >
                 <span className="wp-dot" />
                 <span className="wp-day">{e.label}</span>
-                <span className="wp-date">{e.date.slice(5)}</span>
+                <span className="wp-date">
+                  {e.date.slice(5)}
+                  <small>{timeOf(e.weekday)}</small>
+                </span>
                 <span className="wp-name">
                   {e.day.name}
                   {e.day.focus !== e.day.name && <em> {e.day.focus}</em>}
@@ -288,14 +395,22 @@ export default function App() {
 
       {/* 6개월 로드맵 (매크로사이클) */}
       {macro && (
-        <section className="card macro">
-          <div className="tl-head">
-            <div className="label">6개월 로드맵</div>
+        <section className={`card macro ${macroOpen ? 'open' : 'collapsed'}`}>
+          <button
+            type="button"
+            className="tl-head tl-toggle"
+            onClick={toggleMacro}
+            aria-expanded={macroOpen}
+            aria-controls="macro-phases"
+          >
+            <div className="label">
+              <span className="chev" aria-hidden="true">›</span> 6개월 로드맵
+            </div>
             <span className="rm-kicker">
               {macro.cycle}주기 · {macro.currentWeek}/{macro.totalWeeks}주 · {macro.startDate} ~{' '}
               {macro.endDate}
             </span>
-          </div>
+          </button>
           <div className="macro-bar">
             {macro.phases.map((p) => (
               <div key={p.key} className={`seg ${p.key} ${p.state}`} style={{ flex: p.weeks }}>
@@ -304,27 +419,29 @@ export default function App() {
             ))}
             <div className="macro-cursor" style={{ left: `${macro.progress * 100}%` }} />
           </div>
-          <ol className="phases">
-            {macro.phases.map((p) => (
-              <li key={p.key} className={`phase ${p.key} ${p.state}`}>
-                <span className="ph-dot" />
-                <div className="ph-main">
-                  <div className="ph-top">
-                    <b>{p.name}</b>
-                    <span className="ph-weeks">
-                      {p.startWeek}–{p.endWeek}주
-                    </span>
-                    {p.state === 'current' && <span className="tl-badge today">진행 중</span>}
-                    {p.state === 'done' && <span className="tl-badge done">완료 ✓</span>}
+          {macroOpen && (
+            <ol className="phases" id="macro-phases">
+              {macro.phases.map((p) => (
+                <li key={p.key} className={`phase ${p.key} ${p.state}`}>
+                  <span className="ph-dot" />
+                  <div className="ph-main">
+                    <div className="ph-top">
+                      <b>{p.name}</b>
+                      <span className="ph-weeks">
+                        {p.startWeek}–{p.endWeek}주
+                      </span>
+                      {p.state === 'current' && <span className="tl-badge today">진행 중</span>}
+                      {p.state === 'done' && <span className="tl-badge done">완료 ✓</span>}
+                    </div>
+                    <div className="ph-meta">
+                      {p.repRange[0]}–{p.repRange[1]}회 · 강도 {p.intensity}
+                    </div>
+                    <div className="ph-goal">{p.goal}</div>
                   </div>
-                  <div className="ph-meta">
-                    {p.repRange[0]}–{p.repRange[1]}회 · 강도 {p.intensity}
-                  </div>
-                  <div className="ph-goal">{p.goal}</div>
-                </div>
-              </li>
-            ))}
-          </ol>
+                </li>
+              ))}
+            </ol>
+          )}
         </section>
       )}
 

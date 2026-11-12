@@ -87,7 +87,7 @@ const exercises = list
       type,
       assist: isAssist(m.name),
       setScheme: setSchemeFor(m),
-      sets: 3,
+      sets: 4,
       repRange: compound ? [6, 10] : [10, 15],
     };
   });

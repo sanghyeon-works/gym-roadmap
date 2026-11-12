@@ -9,7 +9,7 @@ function round(w: number): number {
 // setScheme + assist 로 세트별 중량·횟수 생성.
 // baseWeight = 해당 운동의 '탑세트' 기준 중량(기록 없으면 null → 사용자가 채움).
 export function generateSets(ex: Exercise, baseWeight: number | null): WorkoutSet[] {
-  const n = Math.max(1, ex.sets ?? 3);
+  const n = Math.max(1, ex.sets ?? 4);
   const [lo, hi] = ex.repRange ?? [8, 12];
   const scheme = ex.setScheme ?? 'straight';
   const sets: WorkoutSet[] = [];
